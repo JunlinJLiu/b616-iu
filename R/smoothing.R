@@ -6,7 +6,7 @@
 #' @param at Evaluation points. At training points in original order
 #'   local regression also computes leverage and LOOCV.
 #' @param degree Zero for Nadaraya-Watson, one for local linear regression.
-#' @param kernel Gaussian or Epanechnikov.
+#' @param kernel Gaussian, Epanechnikov, uniform, biweight or triangular. Uniform uses strict interior support.
 #' @return A b616_result containing values at the requested points and
 #'   number of evaluation points. Local fits with no usable neighborhood
 #'   are NA and produce partial status. LOOCV is NA for unit leverage.
@@ -17,7 +17,7 @@
 #' kernel_density(x, .3, at = c(-1, 0, 1))
 #' @export
 local_fit <- function(x, y, bandwidth, at = x, degree = 1L,
-                      kernel = c("gaussian","epanechnikov")) {
+                      kernel = c("gaussian","epanechnikov", "uniform", "biweight", "triangular")) {
   check_vector(x, "x")
   check_vector(at, "at")
   positive(bandwidth, "bandwidth")
@@ -49,12 +49,14 @@ local_fit <- function(x, y, bandwidth, at = x, degree = 1L,
 }
 
 kernel_weight <- function(u,kernel) {
-  if (kernel == "gaussian") exp(-.5*u^2)/sqrt(2*pi) else .75*pmax(0,1-u^2)
+  switch(kernel, gaussian = exp(-.5*u^2)/sqrt(2*pi),
+         epanechnikov = .75*pmax(0,1-u^2), uniform = .5*(abs(u)<1),
+         biweight = (15/16)*pmax(0,1-u^2)^2, triangular = pmax(0,1-abs(u)))
 }
 
 #' @rdname local_fit
 #' @export
-kernel_density <- function(x, bandwidth, at = x, kernel = c("gaussian","epanechnikov")) {
+kernel_density <- function(x, bandwidth, at = x, kernel = c("gaussian","epanechnikov", "uniform", "biweight", "triangular")) {
   check_vector(x, "x")
   check_vector(at, "at")
   positive(bandwidth, "bandwidth")

@@ -10,8 +10,10 @@ bootstrap(
   statistic = mean,
   B = 1000L,
   level = 0.95,
-  interval = c("percentile", "basic", "bca"),
-  simulate = NULL
+  interval = c("percentile", "basic", "bca", "bc", "student"),
+  simulate = NULL,
+  sampling = c("ordinary", "balanced", "antithetic"),
+  se = NULL
 )
 
 jackknife(x, statistic = mean)
@@ -25,10 +27,15 @@ jackknife(x, statistic = mean)
 
 \item{level}{Confidence level strictly between zero and one.}
 
-\item{interval}{Percentile, basic or bias-corrected accelerated interval.}
+\item{interval}{Percentile, basic, BCa, bias corrected (bc) or studentized interval.}
 
 \item{simulate}{Optional parametric generator taking the original sample
 and returning a simulated vector of the same length.}
+\item{sampling}{Ordinary, balanced permutation of B copies, or antithetic
+pairs using reflected ranks in the sorted sample (even B). Only ordinary
+sampling permits a custom simulator.}
+\item{se}{For student intervals, function of a sample returning a positive
+standard error, evaluated on the original and on each replicate.}
 }
 \value{
 A b616_result with the original statistic, count of statistic

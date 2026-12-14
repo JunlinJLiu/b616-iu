@@ -1,0 +1,98 @@
+﻿函数,源文件与行,类型,直接调用,矩阵、随机和 stats 原语,被以下函数直接调用
+acf_ess,R/course-simulation.R:151,导出,check_count check_vector new_result sample_variance,,
+adaboost,R/boost.R:15,导出,check_count check_matrix checked_values new_result normalize_log_weights,,
+agglomerate,R/learning.R:155,导出,check_dist,max.col,
+anneal,R/stochastic.R:21,导出,check_count check_annealcheck_vector checked_values new_result positive,stats::runif,
+anneal_unit,R/course-simulation.R:45,导出,check_count check_anneal_unitcheck_scalar checked_values new_result positive,stats::runif,
+antithetic_mc,R/simulation.R:94,导出,check_antithetic_mcchecked_values mc_expect,stats::runif,
+apply_qr_reflectors,R/householder.R:65,内部或S3,,crossprod tcrossprod,qr_fit；reml_grid；solve_qr；tune_penalty
+binomial_tail,R/binomial.R:16,导出,check_count check_flag check_scalar is_real_vector log_sum_exp,,
+bisect_root,R/bisection.R:16,导出,check_count check_bisect_rootcheck_scalar checked_values new_result,,logit_em
+block_sum,R/monte-carlo.R:117,内部或S3,,,mc_reduce
+bootstrap,R/resampling.R:27,导出,check_count check_bootstrapcheck_scalar check_vector checked_values delete_values new_result positive sample_variance,sample sample.int stats::qnorm stats::pnorm stats::quantile,
+bracket_root,R/search.R:16,导出,check_count check_bracket_rootcheck_scalar checked_values new_result positive,,
+bspline_basis,R/bspline.R:20,导出,check_count is_real_vector,findInterval,
+censored_em,R/mixtures.R:64,导出,check_count check_vector checked_values new_result positive,,
+centered_variance,R/variance.R:36,内部或S3,finite_arithmetic,,mc_reduce；sample_variance
+chain_budget,R/mcmc.R:54,内部或S3,check_count,,gibbs_sample；mh_sample；slice_sample
+chain_summary,R/mcmc.R:37,导出,check_count check_matrix is_real_vector sample_variance,,gibbs_sample；mh_sample；slice_sample
+check_count,R/contracts.R:12,内部或S3,check_scalar,,acf_ess；adaboost；anneal；anneal_unit；binomial_tail；bisect_root；bootstrap；bracket_root；bspline_basis；censored_em；chain_budget；chain_summary；classical_mds；fixed_point；gauss_rule；gaussian_em；golden_min；importance_resample；inverse_sample；kmeans_fit；lcg_uniform；linear_system；local_fit；logit_em；mc_reduce；minimize_fn；mixture_weights；pca_fit；poisson_em；quad_integrate；regression_tree；rejection_sample；shuffle_uniform；simplex_min；slice_sample；solve_root；solve_system；stochastic_approx；svm_linear；tree_ensemble；truncated_basis
+check_counts,R/em.R:59,内部或S3,check_vector,,logit_em；poisson_em
+check_dist,R/learning.R:50,内部或S3,check_matrix,,agglomerate；classical_mds
+check_flag,R/contracts.R:49,内部或S3,,,binomial_tail；fixed_point；tree_ensemble
+check_function,R/contracts.R:21,内部或S3,,,anneal；anneal_unit；antithetic_mc；bisect_root；bootstrap；bracket_root；fixed_point；gauss_integrate；golden_min；importance_integral；inverse_sample；jackknife；laplace_integral；mc_expect；mh_sample；minimize_fn；quad_integrate；rejection_sample；simplex_min；slice_sample；solve_root；solve_system；stochastic_approx
+check_matrix,R/contracts.R:54,内部或S3,valid_design,,adaboost；chain_summary；check_dist；dogleg_step；factor_cholesky；factor_lu；gee_logit；kmeans_fit；linear_system；matrix_condition；minimize_fn；mixture_weights；pca_fit；pseudo_inverse；regression_tree；reml_grid；solve_system；svm_linear；tree_ensemble；tune_penalty
+check_scalar,R/contracts.R:6,内部或S3,is_real_vector,,anneal_unit；binomial_tail；bisect_root；bootstrap；bracket_root；check_count；control_mc；factor_qr；fixed_point；gauss_integrate；golden_min；inverse_parts；laplace_integral；logit_em；mh_sample；positive；qr_fit；quad_integrate；regression_tree；slice_sample；solve_root；stochastic_approx；tune_penalty
+check_vector,R/contracts.R:39,内部或S3,is_real_vector,,acf_ess；anneal；bootstrap；censored_em；check_counts；control_mc；curvature_factor；dogleg_step；gaussian_em；gibbs_sample；importance_resample；jackknife；kernel_density；local_fit；logit_em；minimize_fn；natural_basis；reml_grid；shuffle_uniform；simplex_min；solve_system；stochastic_approx；truncated_basis；tune_penalty
+checked_values,R/contracts.R:25,内部或S3,is_real_vector,,adaboost；anneal；anneal_unit；antithetic_mc；bisect_root；bootstrap；bracket_root；censored_em；control_mc；curvature_factor；fixed_point；gauss_integrate；gee_logit；gibbs_sample；golden_min；importance_integral；inverse_sample；jackknife；laplace_integral；local_fit；logit_em；mc_expect；mc_reduce；mh_sample；minimize_fn；mixture_weights；natural_basis；quad_integrate；regression_tree；rejection_sample；reml_grid；simplex_min；solve_root；solve_system；stochastic_approx；svm_linear；tree_ensemble；tune_penalty
+classical_mds,R/learning.R:60,导出,check_count check_dist finite_arithmetic new_result,eigen,
+control_mc,R/simulation.R:110,导出,check_scalar check_vector checked_values new_result sample_variance,,
+curvature_factor,R/course-linear.R:103,导出,check_vector checked_values finite_arithmetic,,
+delete_values,R/resampling.R:92,内部或S3,,,bootstrap；jackknife
+dogleg_step,R/equations.R:123,导出,check_matrix check_vector factor_cholesky factor_qr new_result positive solve_qr,%*%,
+factor_cholesky,R/matrix.R:51,导出,check_matrix,%*%,dogleg_step；linear_system；minimize_fn
+factor_lu,R/matrix.R:22,导出,check_matrix finite_arithmetic,tcrossprod,linear_system
+factor_qr,R/householder.R:15,导出,check_scalar rank_error valid_design,crossprod tcrossprod,dogleg_step；gee_logit；minimize_fn；qr_fit；reml_grid；solve_system；tune_penalty
+finite_arithmetic,R/contracts.R:32,内部或S3,,,centered_variance；classical_mds；curvature_factor；factor_lu；gauss_integrate；gaussian_em；importance_integral；inverse_parts；kernel_density；kmeans_fit；linear_system；mc_reduce；mixture_weights；natural_basis；qr_fit；quad_integrate；regression_tree；reml_grid；sample_variance；slice_sample；stochastic_approx；svm_linear；svm_pairs；triangular_coefficients；truncated_basis
+fixed_point,R/roots.R:102,导出,check_count check_flag check_fixed_pointcheck_scalar checked_values new_result positive,,
+gauss_integrate,R/gauss.R:45,导出,check_gauss_integratecheck_scalar checked_values finite_arithmetic gauss_rule new_result,,
+gauss_rule,R/gauss.R:17,导出,check_count,eigen,gauss_integrate；logit_em
+gaussian_em,R/mixtures.R:22,导出,check_count check_vector finite_arithmetic mean_square new_result positive,,
+gee_logit,R/equations.R:78,导出,check_matrix checked_values factor_qr solve_qr solve_system,%*% crossprod rowsum tcrossprod stats::plogis,
+gibbs_sample,R/mcmc.R:103,导出,chain_budget chain_summary check_vector checked_values new_result,sample.int,
+golden_min,R/search.R:106,导出,check_count check_golden_mincheck_scalar checked_values new_result positive,,
+importance_integral,R/monte-carlo.R:48,导出,check_importance_integralchecked_values finite_arithmetic mc_reduce,,
+importance_resample,R/simulation.R:128,导出,check_count check_vector new_result normalize_log_weights,sample.int,
+inverse_parts,R/matrix.R:70,内部或S3,check_scalar finite_arithmetic,svd tcrossprod,matrix_condition；pseudo_inverse
+inverse_sample,R/simulation.R:38,导出,check_count check_inverse_samplechecked_values,,
+is_real_vector,R/contracts.R:2,内部或S3,,,binomial_tail；bspline_basis；chain_summary；check_scalar；check_vector；checked_values；kmeans_fit；linear_system；log_density；minimize_fn；qr_fit；rejection_sample；sample_variance；shifted_weights；solve_qr；solve_root；solve_system
+jackknife,R/resampling.R:96,导出,check_jackknifecheck_vector checked_values delete_values mean_square new_result,,
+kernel_density,R/smoothing.R:59,导出,check_vector finite_arithmetic kernel_weight new_result positive,,
+kernel_weight,R/smoothing.R:51,内部或S3,,,kernel_density；local_fit
+kmeans_fit,R/learning.R:75,导出,check_count check_matrix finite_arithmetic is_real_vector new_result,crossprod max.col rowsum sample.int,
+laplace_integral,R/search.R:202,导出,check_laplace_integralcheck_scalar checked_values new_result positive,,
+lcg_uniform,R/simulation.R:25,导出,check_count,,
+linear_system,R/course-linear.R:18,导出,check_count check_matrix factor_cholesky factor_lu finite_arithmetic is_real_vector new_result positive,%*%,
+local_fit,R/smoothing.R:19,导出,check_count check_vector checked_values kernel_weight mean_square new_result positive,,
+log_density,R/mcmc.R:60,内部或S3,is_real_vector,,mh_sample；slice_sample
+log_sum_exp,R/log-weights.R:16,导出,shifted_weights,,binomial_tail
+logit_em,R/em.R:82,导出,bisect_root check_count check_counts check_scalar check_vector checked_values gauss_rule new_result positive,stats::plogis,
+matrix_condition,R/matrix.R:89,导出,check_matrix inverse_parts,,
+mc_expect,R/monte-carlo.R:22,导出,check_mc_expectchecked_values mc_reduce,,antithetic_mc
+mc_reduce,R/monte-carlo.R:60,内部或S3,block_sum centered_variance check_count checked_values finite_arithmetic new_result,,importance_integral；mc_expect
+mean_square,R/qr-fit.R:101,内部或S3,,,gaussian_em；jackknife；local_fit；qr_fit；solve_system；tree_ensemble
+mh_sample,R/mcmc.R:68,导出,chain_budget chain_summary check_mh_samplecheck_scalar checked_values log_density new_result,stats::runif,
+minimize_fn,R/optimization.R:18,导出,check_count check_minimize_fncheck_matrix check_vector checked_values factor_cholesky factor_qr is_real_vector new_result positive solve_qr,%*% tcrossprod,
+mixture_weights,R/course-simulation.R:105,导出,check_count check_matrix checked_values finite_arithmetic new_result positive,,
+natural_basis,R/smoothing.R:95,导出,check_vector checked_values finite_arithmetic,,
+new_result,R/result.R:26,内部或S3,,,acf_ess；adaboost；anneal；anneal_unit；bisect_root；bootstrap；bracket_root；censored_em；classical_mds；control_mc；dogleg_step；fixed_point；gauss_integrate；gaussian_em；gibbs_sample；golden_min；importance_resample；jackknife；kernel_density；kmeans_fit；laplace_integral；linear_system；local_fit；logit_em；mc_reduce；mh_sample；minimize_fn；mixture_weights；pca_fit；poisson_em；qr_fit；quad_integrate；regression_tree；rejection_sample；reml_grid；sample_variance；simplex_min；slice_sample；solve_root；solve_system；stochastic_approx；svm_linear；svm_pairs；tree_ensemble；tune_penalty
+normalize_log_weights,R/log-weights.R:22,导出,shifted_weights,,adaboost；importance_resample
+pca_fit,R/learning.R:37,导出,check_count check_matrix new_result,%*% svd,
+poisson_em,R/em.R:20,导出,check_count check_counts new_result positive,stats::rgamma,
+positive,R/contracts.R:44,内部或S3,check_scalar,,anneal；anneal_unit；bootstrap；bracket_root；censored_em；dogleg_step；fixed_point；gaussian_em；golden_min；kernel_density；laplace_integral；linear_system；local_fit；logit_em；minimize_fn；mixture_weights；poisson_em；simplex_min；slice_sample；solve_root；solve_system；stochastic_approx；svm_linear；tree_ensemble
+print.b616_result,R/result.R:17,内部或S3,,,
+pseudo_inverse,R/matrix.R:82,导出,check_matrix inverse_parts,,
+qr_fit,R/qr-fit.R:32,导出,apply_qr_reflectors check_scalar factor_qr finite_arithmetic is_real_vector mean_square new_result response_scale triangular_coefficients valid_design,,reml_grid；tune_penalty
+quad_integrate,R/quadrature.R:32,导出,check_count check_quad_integratecheck_scalar checked_values finite_arithmetic new_result,,
+rank_error,R/householder.R:136,内部或S3,,,factor_qr
+regression_tree,R/trees.R:35,导出,check_count check_matrix check_scalar checked_values finite_arithmetic new_result tree_predict,sample.int,tree_ensemble
+rejection_sample,R/simulation.R:49,导出,check_count check_rejection_samplechecked_values is_real_vector new_result,stats::runif,
+reml_grid,R/reml.R:17,导出,apply_qr_reflectors check_matrix check_vector checked_values factor_qr finite_arithmetic new_result qr_fit,%*% crossprod svd,
+response_scale,R/householder.R:105,内部或S3,,,qr_fit；solve_qr；tune_penalty
+sample_variance,R/variance.R:18,导出,centered_variance finite_arithmetic is_real_vector new_result,,acf_ess；bootstrap；chain_summary；control_mc
+shifted_weights,R/log-weights.R:26,内部或S3,is_real_vector,,log_sum_exp；normalize_log_weights
+shuffle_uniform,R/course-simulation.R:11,导出,check_count check_vector,,
+simplex_min,R/search.R:144,导出,check_count check_simplex_mincheck_vector checked_values new_result positive,,
+slice_sample,R/mcmc.R:125,导出,chain_budget chain_summary check_count check_slice_samplecheck_scalar finite_arithmetic log_density new_result positive,stats::runif,
+solve_qr,R/householder.R:90,导出,apply_qr_reflectors is_real_vector response_scale triangular_coefficients valid_design,,dogleg_step；gee_logit；minimize_fn；solve_system
+solve_root,R/roots.R:19,导出,check_count check_solve_rootcheck_scalar checked_values is_real_vector new_result positive,,
+solve_system,R/equations.R:22,导出,check_count check_solve_systemcheck_matrix check_vector checked_values factor_qr is_real_vector mean_square new_result positive solve_qr,,gee_logit
+stochastic_approx,R/stochastic.R:52,导出,check_count check_stochastic_approxcheck_scalar check_vector checked_values finite_arithmetic new_result positive,,
+svm_linear,R/learning.R:254,导出,check_count check_matrix checked_values finite_arithmetic new_result positive svm_pairs,%*%,
+svm_pairs,R/svm-pairs.R:3,内部或S3,finite_arithmetic new_result,%*% crossprod,svm_linear
+tree_ensemble,R/trees.R:120,导出,check_count check_flag check_matrix checked_values mean_square new_result positive regression_tree tree_predict,sample.int,
+tree_predict,R/trees.R:100,内部或S3,,,regression_tree；tree_ensemble
+triangular_coefficients,R/householder.R:111,内部或S3,finite_arithmetic,tcrossprod,qr_fit；solve_qr
+truncated_basis,R/smoothing.R:83,导出,check_count check_vector finite_arithmetic,,
+tune_penalty,R/tuning.R:17,导出,apply_qr_reflectors check_matrix check_scalar check_vector checked_values factor_qr new_result qr_fit response_scale,%*% crossprod,
+valid_design,R/qr-fit.R:96,内部或S3,,,check_matrix；factor_qr；qr_fit；solve_qr

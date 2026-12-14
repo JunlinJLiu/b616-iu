@@ -18,7 +18,8 @@ mh_sample(
   burn = 500L
 )
 
-gibbs_sample(conditionals, start, n = 5000L, burn = 500L)
+gibbs_sample(conditionals, start, n = 5000L, burn = 500L,
+             scan = c("systematic", "random"))
 
 slice_sample(
   log_target,
@@ -49,7 +50,8 @@ Omit only for symmetric proposals.}
 \item{burn}{Number of initial transitions discarded.}
 
 \item{conditionals}{List of scalar full-conditional generators taking
-the entire current state in sequential scan order.}
+the entire current state.}
+\item{scan}{Update all coordinates in order or one uniform random coordinate per transition.}
 
 \item{width}{Positive initial slice bracket width.}
 

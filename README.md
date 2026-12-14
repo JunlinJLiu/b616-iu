@@ -1,18 +1,36 @@
 # b616
 
-Statistical computing methods for Indiana University PBHL-B 616. Version 0.4.1 has 60 exported functions. The package runs with R and its bundled stats package. Reference tests also use splines. No compiler or downloaded data are needed for the examples or package checks.
+Statistical computing methods for Indiana University PBHL-B 616. Version 0.5.0 has 66 exported functions. The package runs with R and its bundled stats package. Reference tests also use splines. No compiler or downloaded data are needed for the examples or package checks.
 
 ## Install
 
 From the directory containing the release archive, run the following in a fresh R session.
 
 ```r
-install.packages("b616_0.4.1.tar.gz", repos = NULL, type = "source")
+install.packages("b616_0.5.0.tar.gz", repos = NULL, type = "source")
 library(b616)
 packageVersion("b616")
 ```
 
 For an editable checkout, run `install.packages(".", repos = NULL, type = "source")` from the directory containing DESCRIPTION. Restart an existing R session before loading a newly installed version.
+
+## Lecture 5 linear SVM
+
+For slides 43-51 use a free threshold and supply features without an intercept column.
+The original default remains the through-origin model.
+
+```r
+X <- matrix(1:4)
+y <- c(-1,-1,1,1)
+fit <- svm_linear(X, y, cost=10, margin="soft")
+stopifnot(fit$status=="converged")
+score <- drop(X %*% fit$estimate) - fit$diagnostics$b
+fit$diagnostics$slack
+svm_linear(X, y, margin="hard")
+```
+
+The lecture uses the sum of hinge losses. The multiplier is cost.
+See [the notes audit](development/notes-audit/REPORT.zh.md) for coverage and outstanding differences.
 
 ## Clustering in 0.4.1
 
@@ -31,6 +49,11 @@ head(cbind(tree$merge, height = tree$height), 2)
 Use explicit centers for reproducible comparisons. Lloyd still converges to a local solution. The new assignment step falls back to direct distances for near ties or empty groups. Hierarchical clustering still needs a dense distance matrix. See the [design notes](development/DESIGN.md) for the cost and numerical safeguards.
 
 ## Choose a penalty, then inspect the fit
+
+The example below uses a second-difference penalty. For the integrated
+squared curvature on lecture 3 slide 25 use curvature_factor with the
+same interior and boundary knots as the cubic bspline_basis design.
+The selected smoothing parameters will differ.
 
 ```r
 library(b616)

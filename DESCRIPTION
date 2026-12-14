@@ -1,7 +1,7 @@
 Package: b616
 Type: Package
 Title: Modular Statistical Computing Methods for B616
-Version: 0.4.1
+Version: 0.5.0
 Authors@R: person("B616", "Project Team", role = c("aut", "cre"),
     email = "b616@example.invalid")
 Description: Numerical methods for statistical computing, including stable

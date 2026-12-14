@@ -1,7 +1,7 @@
 #' Damped Newton systems and marginal logistic regression
 #'
 #' @param f Function returning the vector of estimating equations.
-#' @param jacobian Function returning its square derivative matrix.
+#' @param jacobian Function returning its square derivative matrix, or NULL for forward differences.
 #' @param start Finite starting parameters.
 #' @param tol Positive absolute tolerance on the largest equation residual.
 #' @param max_iter Maximum Newton updates.
@@ -21,7 +21,7 @@
 #' @export
 solve_system <- function(f, jacobian, start, tol = 1e-8, max_iter = 100L) {
   check_function(f,"f")
-  check_function(jacobian,"jacobian")
+  if (!is.null(jacobian)) check_function(jacobian,"jacobian")
   check_vector(start,"start")
   positive(tol,"tol")
   max_iter <- check_count(max_iter,"max_iter")
@@ -32,7 +32,15 @@ solve_system <- function(f, jacobian, start, tol = 1e-8, max_iter = 100L) {
   steps <- 0L
   status <- "max_iter"
   while (steps < max_iter && max(abs(r)) > tol) {
-    J <- jacobian(x)
+    if (is.null(jacobian)) {
+      J <- matrix(0,p,p)
+      for (j in seq_len(p)) {
+        z <- x
+        z[j] <- x[j]+sqrt(.Machine$double.eps)*max(1,abs(x[j]))
+        J[,j] <- (checked_values(f(z),p,"f")-r)/(z[j]-x[j])
+        calls <- calls+1
+      }
+    } else J <- jacobian(x)
     check_matrix(J,TRUE)
     if (nrow(J) != p) stop("Wrong Jacobian dimension.", call. = FALSE)
     d <- tryCatch(solve_qr(factor_qr(J),-r), b616_rank_error = function(e) NULL)

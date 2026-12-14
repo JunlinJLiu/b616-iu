@@ -23,21 +23,21 @@ check_function <- function(f, name) {
 }
 
 checked_values <- function(x, n, name) {
-  if (!is_real_vector(x) || length(x) != n || any(!is.finite(x))) {
+  if (!is_real_vector(x) || length(x) != n || !all(is.finite(x))) {
     stop(name, " must return one finite numeric value per point.", call. = FALSE)
   }
   as.double(x)
 }
 
 finite_arithmetic <- function(x, context) {
-  if (any(!is.finite(x))) {
+  if (!all(is.finite(x))) {
     stop("Numerical overflow in ", context, ". Rescale the problem.", call. = FALSE)
   }
   x
 }
 
 check_vector <- function(x, name, minimum = 1L) {
-  if (!is_real_vector(x) || length(x) < minimum || any(!is.finite(x)))
+  if (!is_real_vector(x) || length(x) < minimum || !all(is.finite(x)))
     stop(name, " must be a finite numeric vector of length >= ", minimum, ".", call. = FALSE)
 }
 

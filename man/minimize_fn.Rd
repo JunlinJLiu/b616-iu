@@ -8,7 +8,7 @@ minimize_fn(
   fn,
   gradient,
   start,
-  method = c("bfgs", "gradient", "newton"),
+  method = c("bfgs", "gradient", "newton", "sr1", "shifted"),
   hessian = NULL,
   tol = 1e-07,
   max_iter = 200L
@@ -21,9 +21,9 @@ minimize_fn(
 
 \item{start}{Initial finite parameter vector.}
 
-\item{method}{Inverse BFGS, steepest descent or Newton.}
+\item{method}{Inverse BFGS, steepest descent, Newton, inverse SR1 or shifted Newton.}
 
-\item{hessian}{Hessian function for Newton.}
+\item{hessian}{Hessian function for Newton or shifted Newton.}
 
 \item{tol}{Absolute infinity norm threshold for the gradient.}
 

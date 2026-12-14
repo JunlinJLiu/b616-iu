@@ -12,7 +12,8 @@ regression_tree(
   depth = 1L,
   min_leaf = 1L,
   mtry = ncol(X),
-  penalty = 0
+  penalty = 0,
+  criterion = c("sse", "deviance")
 )
 
 tree_ensemble(
@@ -25,7 +26,10 @@ tree_ensemble(
   mtry = ncol(X),
   penalty = 0,
   method = c("bagging", "boosting"),
-  rate = 0.1
+  rate = 0.1,
+  criterion = c("sse", "deviance"),
+  importance = FALSE,
+  proximity = FALSE
 )
 }
 \arguments{
@@ -41,8 +45,15 @@ tree_ensemble(
 
 \item{mtry}{Number of features sampled per node. Use all features for bagging.}
 
-\item{penalty}{Nonnegative cost per leaf for bottom-up pruning in SSE units.}
+\item{penalty}{Nonnegative cost per leaf for bottom-up pruning in loss units.}
+\item{criterion}{Squared error or binomial deviance for zero-one responses.
+  Boosting uses squared error only.}
 
+\item{importance}{For bagging, report the increase in OOB MSE after permuting
+each feature within each tree's OOB set. Retains trees until the calculation
+ends and draws permutations after fitting.}
+\item{proximity}{For bagging, report the fraction of trees sharing a terminal
+node for each pair of training rows. Uses quadratic storage.}
 \item{trees}{Positive number of trees.}
 
 \item{method}{Bootstrap averaging or squared-loss gradient boosting.}
@@ -59,7 +70,7 @@ Regression trees, out-of-bag ensembles and gradient boosting
 }
 \details{
 Split scores use cumulative sums on centered responses. Tied
-  values stay together. For zero-one labels this split minimizes weighted
+  values stay together. For zero-one labels the SSE split minimizes weighted
   Gini impurity and the leaf means estimate class probabilities.
   An internal node stores its feature and threshold.
   Left branches use <=. Set a seed for feature sampling or bagging.

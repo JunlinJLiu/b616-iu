@@ -1,0 +1,72 @@
+LU 
+                              "factor_lu" "job" "run" "FUN" "lapply"  
+                                                             10021736 
+                       "diag" "factor_lu" "job" "run" "FUN" "lapply"  
+                                                               115248 
+          "finite_arithmetic" "factor_lu" "job" "run" "FUN" "lapply"  
+                                                                57648 
+"valid_design" "check_matrix" "factor_lu" "job" "run" "FUN" "lapply"  
+                                                                57648 
+Cholesky 
+                                                                               "factor_cholesky" "job" "run" "FUN" "lapply"  
+                                                                                                                     2617864 
+            "all.equal.numeric" "all.equal" "isSymmetric.matrix" "isSymmetric" "factor_cholesky" "job" "run" "FUN" "lapply"  
+                                                                                                                      298800 
+"as.vector" "all.equal.numeric" "all.equal" "isSymmetric.matrix" "isSymmetric" "factor_cholesky" "job" "run" "FUN" "lapply"  
+                                                                                                                      230496 
+                                                                      "matrix" "factor_cholesky" "job" "run" "FUN" "lapply"  
+                                                                                                                      115248 
+QR 
+                          "factor_qr" "job" "run" "FUN" "lapply"  
+                                                         11920992 
+"is.data.frame" "colSums" "factor_qr" "job" "run" "FUN" "lapply"  
+                                                          3337088 
+                 "matrix" "factor_qr" "job" "run" "FUN" "lapply"  
+                                                           204848 
+           "valid_design" "factor_qr" "job" "run" "FUN" "lapply"  
+                                                           102448 
+multi_rhs 
+                           "apply_qr_reflectors" "solve_qr" "job" "run" "FUN" "lapply"  
+                                                                                1939760 
+                        "apply" "response_scale" "solve_qr" "job" "run" "FUN" "lapply"  
+                                                                                  64432 
+                       "triangular_coefficients" "solve_qr" "job" "run" "FUN" "lapply"  
+                                                                                  44688 
+"aperm.default" "aperm" "apply" "response_scale" "solve_qr" "job" "run" "FUN" "lapply"  
+                                                                                  25648 
+MC 
+                    "centered_variance" "mc_reduce" "mc_expect" "job" "run" "FUN" "lapply"  
+                                                                                    2414112 
+                            "block_sum" "mc_reduce" "mc_expect" "job" "run" "FUN" "lapply"  
+                                                                                    2018816 
+"finite_arithmetic" "centered_variance" "mc_reduce" "mc_expect" "job" "run" "FUN" "lapply"  
+                                                                                    1209408 
+                    "finite_arithmetic" "mc_reduce" "mc_expect" "job" "run" "FUN" "lapply"  
+                                                                                    1209408 
+MH_with_summary 
+                    "centered_variance" "sample_variance" "FUN" "vapply" "chain_summary" "structure" "new_result" "mh_sample" "job" "run" "FUN" "lapply"  
+                                                                                                                                                   121992 
+                      "matrix" "is.data.frame" "colMeans" "FUN" "vapply" "chain_summary" "structure" "new_result" "mh_sample" "job" "run" "FUN" "lapply"  
+                                                                                                                                                    99544 
+"finite_arithmetic" "centered_variance" "sample_variance" "FUN" "vapply" "chain_summary" "structure" "new_result" "mh_sample" "job" "run" "FUN" "lapply"  
+                                                                                                                                                    61048 
+                                                          "FUN" "vapply" "chain_summary" "structure" "new_result" "mh_sample" "job" "run" "FUN" "lapply"  
+                                                                                                                                                    60096 
+summary 
+                    "centered_variance" "sample_variance" "FUN" "vapply" "chain_summary" "job" "run" "FUN" "lapply"  
+                                                                                                              121992 
+                      "matrix" "is.data.frame" "colMeans" "FUN" "vapply" "chain_summary" "job" "run" "FUN" "lapply"  
+                                                                                                               99544 
+"finite_arithmetic" "centered_variance" "sample_variance" "FUN" "vapply" "chain_summary" "job" "run" "FUN" "lapply"  
+                                                                                                               61048 
+                                                          "FUN" "vapply" "chain_summary" "job" "run" "FUN" "lapply"  
+                                                                                                               60096 
+SVM_origin 
+                   "pmax" "svm_linear" "job" "run" "FUN" "lapply"  
+                                                              6048 
+                          "svm_linear" "job" "run" "FUN" "lapply"  
+                                                              4032 
+                   "%in%" "svm_linear" "job" "run" "FUN" "lapply"  
+                                                              2064 
+"unique.default" "unique" "svm_linear" "job" "run" "FUN" "lapply"  
+                                                              1600 

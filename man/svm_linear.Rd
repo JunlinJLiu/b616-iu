@@ -2,28 +2,40 @@
 % Please edit documentation in R/learning.R
 \name{svm_linear}
 \alias{svm_linear}
-\title{Linear support vector classification by dual coordinate ascent}
+\title{Linear support vector classification with optional free threshold}
 \usage{
-svm_linear(X, y, cost = 1, tol = 1e-06, max_iter = 1000L)
+svm_linear(X, y, cost = 1, tol = 1e-06, max_iter = 1000L,
+            margin = c("origin", "soft", "hard"))
 }
 \arguments{
-\item{X}{Numeric design. Supply a column of ones for a penalized intercept.}
+\item{X}{Numeric design. For soft or hard margins omit the constant column.}
 
 \item{y}{Labels coded -1 and 1.}
 
-\item{cost}{Positive multiplier of the sum of hinge losses.}
+\item{cost}{Positive multiplier of summed hinge losses (lecture lambda). Ignored for hard margins.}
 
 \item{tol}{Relative primal-dual gap tolerance.}
 
-\item{max_iter}{Maximum number of coordinate sweeps.}
+\item{max_iter}{Maximum sweeps of at most n coordinate or pair updates.}
+
+\item{margin}{Default origin preserves the original through-zero model.
+  Soft and hard fit an unpenalized threshold b.}
 }
 \value{
 A b616_result with coefficient vector, sweep count, dual weights,
   training scores, objective and gap. Status is converged or max_iter.
+  Soft and hard fits also return b, slack, dual, updates and margin in diagnostics.
+  Score new rows with X times estimate minus b. Hard fits minimize half
+  the squared norm subject to unit signed margins. An infinite objective
+  indicates no feasible separator found. Budget exhaustion alone cannot
+  prove infeasibility. Origin penalizes every supplied column.
+  Free thresholds use paired dual updates preserving sum(alpha*y)=0.
+  Each pair costs O(n p) without storing a Gram matrix.
 }
 \description{
-Linear support vector classification by dual coordinate ascent
+Linear support vector classification with optional free threshold
 }
 \examples{
 svm_linear(matrix(c(-2,-1,1,2)), c(-1,-1,1,1))
+svm_linear(matrix(1:4), c(-1,-1,1,1), margin = "hard")
 }

@@ -229,19 +229,31 @@ agglomerate <- function(distances, linkage = c("average","single","complete")) {
   list(merge = merge, height = height, linkage = linkage)
 }
 
-#' Linear support vector classification by dual coordinate ascent
+#' Linear support vector classification with optional free threshold
 #'
-#' @param X Numeric design. Supply a column of ones for a penalized intercept.
+#' @param X Numeric design. For soft or hard margins omit the constant column.
 #' @param y Labels coded -1 and 1.
-#' @param cost Positive multiplier of the sum of hinge losses.
+#' @param cost Positive multiplier of summed hinge losses (lecture lambda). Ignored for hard margins.
 #' @param tol Relative primal-dual gap tolerance.
-#' @param max_iter Maximum number of coordinate sweeps.
+#' @param max_iter Maximum sweeps of at most n coordinate or pair updates.
+#' @param margin Default origin preserves the original through-zero model.
+#'   Soft and hard fit an unpenalized threshold b.
 #' @return A b616_result with coefficient vector, sweep count, dual weights,
 #'   training scores, objective and gap. Status is converged or max_iter.
+#'   Soft and hard fits also return b, slack, dual, updates and margin in diagnostics.
+#'   Score new rows with X times estimate minus b. Hard fits minimize half
+#'   the squared norm subject to unit signed margins. An infinite objective
+#'   indicates no feasible separator found. Budget exhaustion alone cannot
+#'   prove infeasibility. Origin penalizes every supplied column.
+#'   Free thresholds use paired dual updates preserving sum(alpha*y)=0.
+#'   Each pair costs O(n p) without storing a Gram matrix.
 #' @examples
 #' svm_linear(matrix(c(-2,-1,1,2)), c(-1,-1,1,1))
+#' svm_linear(matrix(1:4), c(-1,-1,1,1), margin = "hard")
 #' @export
-svm_linear <- function(X, y, cost = 1, tol = 1e-6, max_iter = 1000L) {
+svm_linear <- function(X, y, cost = 1, tol = 1e-6, max_iter = 1000L,
+            margin = c("origin", "soft", "hard")) {
+  margin <- match.arg(margin)
   check_matrix(X)
   n <- nrow(X)
   y <- checked_values(y,n,"y")
@@ -250,6 +262,7 @@ svm_linear <- function(X, y, cost = 1, tol = 1e-6, max_iter = 1000L) {
   positive(cost,"cost")
   positive(tol,"tol")
   max_iter <- check_count(max_iter,"max_iter")
+  if (margin != "origin") return(svm_pairs(X,y,cost,tol,max_iter,margin == "hard"))
   Z <- X*y
   norm2 <- finite_arithmetic(rowSums(Z^2),"squared row norms")
   alpha <- numeric(n)

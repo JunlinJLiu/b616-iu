@@ -1,5 +1,9 @@
 # Architecture and numerical design
 
+## Additions in 0.5.0
+
+SVM uses zero-sum signed dual transfers with no Gram cache. Scores use the lecture minus sign for the threshold. Linear corrections reuse a factor. Cubic curvature is passed as a contrast to the existing augmented solver. Optional forest diagnostics compute pair frequencies in quadratic storage and consume permutation draws after training. The finite-value check avoids an extra negated logical vector. See notes-audit/modules.csv for direct calls and REPORT.zh.md for conventions and measurements. The earlier design below describes the baseline.
+
 ## Package boundaries
 
 | Layer | Owner surface | Contract and reason |

@@ -19,7 +19,7 @@ gee_logit(
 \arguments{
 \item{f}{Function returning the vector of estimating equations.}
 
-\item{jacobian}{Function returning its square derivative matrix.}
+\item{jacobian}{Function returning its square derivative matrix, or NULL for forward differences.}
 
 \item{start}{Finite starting parameters.}
 

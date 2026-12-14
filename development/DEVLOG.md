@@ -1,5 +1,9 @@
 # Development decision log
 
+## 2026-12-13 | 0.5.0 | Course audit
+
+Started from clean master 47dd026. Added lecture SVM modes, linear solves, curvature factors, annealing, fixed-component EM, table shuffling and lag-window ESS. Extended resampling, optimization, trees, kernels and Gibbs sampling. See notes-audit/REPORT.zh.md for choices, remaining issues and paired measurements. All 18 test files passed R CMD check --no-manual. Run svm-oracle.R and lecture-examples.R separately against the installed package.
+
 ## 2026-12-10 | Initial scaffold | 0.1.0
 
 The project folder was empty at inspection. Course anchors were taken from the neighboring HW2 through HW5 R Markdown files and lecture inventory. The narrow first milestone gives the group two implementations on which to test the contributor contract.

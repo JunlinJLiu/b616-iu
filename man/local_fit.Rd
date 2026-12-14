@@ -11,10 +11,10 @@ local_fit(
   bandwidth,
   at = x,
   degree = 1L,
-  kernel = c("gaussian", "epanechnikov")
+  kernel = c("gaussian", "epanechnikov", "uniform", "biweight", "triangular")
 )
 
-kernel_density(x, bandwidth, at = x, kernel = c("gaussian", "epanechnikov"))
+kernel_density(x, bandwidth, at = x, kernel = c("gaussian", "epanechnikov", "uniform", "biweight", "triangular"))
 }
 \arguments{
 \item{x}{Finite observed predictor values.}
@@ -28,7 +28,7 @@ local regression also computes leverage and LOOCV.}
 
 \item{degree}{Zero for Nadaraya-Watson, one for local linear regression.}
 
-\item{kernel}{Gaussian or Epanechnikov.}
+\item{kernel}{Gaussian, Epanechnikov, uniform, biweight or triangular. Uniform uses strict interior support.}
 }
 \value{
 A b616_result containing values at the requested points and

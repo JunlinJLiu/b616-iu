@@ -1,5 +1,9 @@
 # Chapter map and verification guide
 
+## Lecture map for 0.5.0
+
+Use notes-audit/methods.csv and pages.csv for the primary course map. The 0.4.1 guide below is historical. The linear SVM statement there applies to the default origin path. The two new modes estimate an unpenalized threshold. Open items appear in notes-audit/REPORT.zh.md.
+
 This map follows the 20 chapters of the reconstructed B616 study guide. It describes the scope of version 0.4.1 at the method level. Lecture numbers and assignment numbers follow a different sequence.
 
 | Ch. | Callable methods or demonstration | Independent evidence in tests/ unless specified |

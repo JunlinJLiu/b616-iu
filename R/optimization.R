@@ -3,8 +3,8 @@
 #' @param fn Scalar objective. Nonfinite trial values cause step halving.
 #' @param gradient Function returning a gradient vector.
 #' @param start Initial finite parameter vector.
-#' @param method Inverse BFGS, steepest descent or Newton.
-#' @param hessian Hessian function for Newton.
+#' @param method Inverse BFGS, steepest descent, Newton, inverse SR1 or shifted Newton.
+#' @param hessian Hessian function for Newton or shifted Newton.
 #' @param tol Absolute infinity norm threshold for the gradient.
 #' @param max_iter Maximum accepted steps.
 #' @return A b616_result with parameters, objective evaluation count,
@@ -15,12 +15,12 @@
 #' @examples
 #' minimize_fn(function(x) sum(x^2), function(x) 2*x, c(1, 2))
 #' @export
-minimize_fn <- function(fn, gradient, start, method = c("bfgs","gradient","newton"),
+minimize_fn <- function(fn, gradient, start, method = c("bfgs","gradient","newton", "sr1", "shifted"),
                         hessian = NULL, tol = 1e-7, max_iter = 200L) {
   method <- match.arg(method)
   check_function(fn, "fn")
   check_function(gradient, "gradient")
-  if (method == "newton") check_function(hessian, "hessian")
+  if (method %in% c("newton","shifted")) check_function(hessian, "hessian")
   check_vector(start, "start")
   positive(tol, "tol")
   max_iter <- check_count(max_iter, "max_iter")
@@ -32,13 +32,20 @@ minimize_fn <- function(fn, gradient, start, method = c("bfgs","gradient","newto
   steps <- 0L
   history <- numeric(max_iter + 1)
   history[1L] <- value
-  if (method == "bfgs") H <- diag(p)
+  if (method %in% c("bfgs","sr1")) H <- diag(p)
   status <- "max_iter"
   while (steps < max_iter && max(abs(g)) > tol) {
-    d <- switch(method, gradient = -g, bfgs = -drop(H %*% g), newton = {
+    d <- switch(method, gradient = -g, sr1 = , bfgs = -drop(H %*% g), shifted = , newton = {
       A <- hessian(x)
       check_matrix(A, TRUE)
       if (nrow(A) != p) stop("Incorrect Hessian size.", call. = FALSE)
+      if (method=="shifted") {
+        if (!isSymmetric(unname(A))) stop("Expected symmetric Hessian.",call.=FALSE)
+        if (!tryCatch({factor_cholesky(A); TRUE},error=function(e) FALSE)) {
+          radius <- rowSums(abs(A))-abs(diag(A))
+          diag(A) <- diag(A)+max(radius-diag(A))+max(1,max(abs(A)))*1e-5
+        }
+      }
       tryCatch(solve_qr(factor_qr(A), -g), b616_rank_error = function(e) -g)
     })
     if (!is.finite(sum(d*g)) || sum(d*g) >= 0) d <- -g
@@ -59,6 +66,12 @@ minimize_fn <- function(fn, gradient, start, method = c("bfgs","gradient","newto
       break
     }
     next_g <- checked_values(gradient(trial), p, "gradient")
+    if (method=="sr1") {
+      y <- next_g-g
+      r <- trial-x-drop(H%*%y)
+      den <- sum(r*y)
+      if (abs(den)>1e-8*sqrt(sum(r^2)*sum(y^2))) H <- H+tcrossprod(r)/den
+    }
     if (method == "bfgs") {
       s <- trial-x
       y <- next_g-g

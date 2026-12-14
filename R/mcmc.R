@@ -7,7 +7,8 @@
 #' @param log_q Log proposal density function of (destination, origin).
 #'   Omit only for symmetric proposals.
 #' @param conditionals List of scalar full-conditional generators taking
-#'   the entire current state in sequential scan order.
+#'   the entire current state.
+#' @param scan Update all coordinates in order or one uniform random coordinate per transition.
 #' @param n Retained states, at least four.
 #' @param burn Number of initial transitions discarded.
 #' @param width Positive initial slice bracket width.
@@ -99,9 +100,11 @@ mh_sample <- function(log_target, start, propose = function(x) x+stats::rnorm(1)
 
 #' @rdname chain_summary
 #' @export
-gibbs_sample <- function(conditionals, start, n = 5000L, burn = 500L) {
+gibbs_sample <- function(conditionals, start, n = 5000L, burn = 500L,
+             scan = c("systematic", "random")) {
   total <- chain_budget(n,burn)
   check_vector(start, "start")
+  scan <- match.arg(scan)
   p <- length(start)
   if (!is.list(conditionals) || length(conditionals) != p ||
       !all(vapply(conditionals,is.function,logical(1))))
@@ -109,7 +112,7 @@ gibbs_sample <- function(conditionals, start, n = 5000L, burn = 500L) {
   x <- start
   draws <- matrix(0, n, p)
   for (i in seq_len(total)) {
-    for (j in seq_len(p))
+    for (j in if (scan=="random") sample.int(p,1L) else seq_len(p))
       x[j] <- checked_values(conditionals[[j]](x), 1L, "conditional")
     if (i > burn) draws[i-burn,] <- x
   }
