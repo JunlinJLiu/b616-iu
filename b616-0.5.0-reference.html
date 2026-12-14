@@ -1,0 +1,1599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>b616 0.5.0 — R package reference</title>
+<style>
+body { max-width: 86ch; margin: 1.5em auto; padding: 0 1em; line-height: 1.4; overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; }
+dt { margin-top: .6em; }
+dd { margin-left: 1.5em; }
+dd p { margin: 0; }
+@media print { nav { display: none; } h2, h3, dt { break-after: avoid; } pre { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>b616 0.5.0</h1>
+<p>R package reference for numerical linear algebra, regression, smoothing, statistical learning, optimization, integration, simulation and resampling.</p>
+<p>Load the package with <code>library(b616)</code> before running the examples.</p>
+<nav aria-label="Function index">
+<h2 id="index">Function index</h2>
+<p>66 exported functions and one S3 print method. Related functions share a help topic.</p>
+<ul>
+<li><a href="#acf_ess"><code>acf_ess()</code></a> — Effective size from autocorrelations</li>
+<li><a href="#adaboost"><code>adaboost()</code></a> — Binary AdaBoost using weighted classification stumps</li>
+<li><a href="#anneal"><code>anneal()</code></a>, <a href="#stochastic_approx"><code>stochastic_approx()</code></a> — Stochastic optimization with a fixed iteration budget</li>
+<li><a href="#anneal_unit"><code>anneal_unit()</code></a> — Logarithmic annealing for a bounded scalar maximum</li>
+<li><a href="#antithetic_mc"><code>antithetic_mc()</code></a>, <a href="#control_mc"><code>control_mc()</code></a>, <a href="#importance_resample"><code>importance_resample()</code></a> — Monte Carlo variance reduction and importance resampling</li>
+<li><a href="#binomial_tail"><code>binomial_tail()</code></a> — Binomial tails by vectorized log-mass summation</li>
+<li><a href="#bisect_root"><code>bisect_root()</code></a> — Find a bracketed scalar root by bisection</li>
+<li><a href="#bootstrap"><code>bootstrap()</code></a>, <a href="#jackknife"><code>jackknife()</code></a> — Bootstrap and delete-one jackknife for a scalar statistic</li>
+<li><a href="#bracket_root"><code>bracket_root()</code></a> — Bracketed interpolation for scalar equations</li>
+<li><a href="#bspline_basis"><code>bspline_basis()</code></a> — Construct a clamped B-spline basis on a fixed interval</li>
+<li><a href="#chain_summary"><code>chain_summary()</code></a>, <a href="#mh_sample"><code>mh_sample()</code></a>, <a href="#gibbs_sample"><code>gibbs_sample()</code></a>, <a href="#slice_sample"><code>slice_sample()</code></a> — Markov chain sampling and batch means</li>
+<li><a href="#curvature_factor"><code>curvature_factor()</code></a> — Integrated curvature factor for a cubic B-spline</li>
+<li><a href="#dogleg_step"><code>dogleg_step()</code></a> — Trust-region dogleg step for a positive definite quadratic</li>
+<li><a href="#factor_lu"><code>factor_lu()</code></a>, <a href="#factor_cholesky"><code>factor_cholesky()</code></a>, <a href="#pseudo_inverse"><code>pseudo_inverse()</code></a>, <a href="#matrix_condition"><code>matrix_condition()</code></a> — Dense matrix decompositions and conditioning</li>
+<li><a href="#factor_qr"><code>factor_qr()</code></a> — Factor a dense full-column-rank design once</li>
+<li><a href="#fixed_point"><code>fixed_point()</code></a> — Scalar fixed point iteration with optional Aitken acceleration</li>
+<li><a href="#gauss_rule"><code>gauss_rule()</code></a>, <a href="#gauss_integrate"><code>gauss_integrate()</code></a> — Gaussian quadrature for a finite integral or a standard normal mean</li>
+<li><a href="#gaussian_em"><code>gaussian_em()</code></a>, <a href="#censored_em"><code>censored_em()</code></a> — EM for a univariate Gaussian mixture or censored exponential times</li>
+<li><a href="#golden_min"><code>golden_min()</code></a>, <a href="#simplex_min"><code>simplex_min()</code></a>, <a href="#laplace_integral"><code>laplace_integral()</code></a> — Derivative-free minimization and a scalar Laplace approximation</li>
+<li><a href="#importance_integral"><code>importance_integral()</code></a> — Importance sampling for an ordinary integral</li>
+<li><a href="#lcg_uniform"><code>lcg_uniform()</code></a>, <a href="#inverse_sample"><code>inverse_sample()</code></a>, <a href="#rejection_sample"><code>rejection_sample()</code></a> — Scalar simulation from uniforms and rejection sampling</li>
+<li><a href="#linear_system"><code>linear_system()</code></a> — Solve a dense system by substitution or successive corrections</li>
+<li><a href="#local_fit"><code>local_fit()</code></a>, <a href="#kernel_density"><code>kernel_density()</code></a> — Local regression and kernel density estimation</li>
+<li><a href="#log_sum_exp"><code>log_sum_exp()</code></a>, <a href="#normalize_log_weights"><code>normalize_log_weights()</code></a> — Stable log totals and normalized weights</li>
+<li><a href="#logit_em"><code>logit_em()</code></a> — EM for grouped logistic responses with a shared normal intercept</li>
+<li><a href="#mc_expect"><code>mc_expect()</code></a> — Estimate an expectation from independent scalar draws</li>
+<li><a href="#minimize_fn"><code>minimize_fn()</code></a> — Unconstrained minimization with backtracking</li>
+<li><a href="#mixture_weights"><code>mixture_weights()</code></a> — EM for known mixture components</li>
+<li><a href="#pca_fit"><code>pca_fit()</code></a>, <a href="#classical_mds"><code>classical_mds()</code></a>, <a href="#kmeans_fit"><code>kmeans_fit()</code></a>, <a href="#agglomerate"><code>agglomerate()</code></a> — Low-dimensional coordinates and clustering</li>
+<li><a href="#poisson_em"><code>poisson_em()</code></a> — Exact EM and Monte Carlo EM for a Poisson-exponential mixture</li>
+<li><a href="#print.b616_result"><code>print.b616_result()</code></a> — Statistical computation result</li>
+<li><a href="#qr_fit"><code>qr_fit()</code></a> — Fit ordinary or quadratically penalized least squares by QR</li>
+<li><a href="#quad_integrate"><code>quad_integrate()</code></a> — Integrate a smooth function on a finite interval</li>
+<li><a href="#regression_tree"><code>regression_tree()</code></a>, <a href="#tree_ensemble"><code>tree_ensemble()</code></a> — Regression trees, out-of-bag ensembles and gradient boosting</li>
+<li><a href="#reml_grid"><code>reml_grid()</code></a> — Restricted likelihood selection for a random-coefficient smoother</li>
+<li><a href="#sample_variance"><code>sample_variance()</code></a> — Compare sample variance algorithms</li>
+<li><a href="#shuffle_uniform"><code>shuffle_uniform()</code></a> — Table shuffling of a uniform stream</li>
+<li><a href="#solve_qr"><code>solve_qr()</code></a> — Solve least squares for one or many responses</li>
+<li><a href="#solve_root"><code>solve_root()</code></a> — Bracketed Newton, Fisher scoring or secant iteration</li>
+<li><a href="#solve_system"><code>solve_system()</code></a>, <a href="#gee_logit"><code>gee_logit()</code></a> — Damped Newton systems and marginal logistic regression</li>
+<li><a href="#svm_linear"><code>svm_linear()</code></a> — Linear support vector classification with optional free threshold</li>
+<li><a href="#truncated_basis"><code>truncated_basis()</code></a>, <a href="#natural_basis"><code>natural_basis()</code></a> — Truncated power and natural cubic spline designs</li>
+<li><a href="#tune_penalty"><code>tune_penalty()</code></a> — Choose a quadratic penalty on a fixed grid</li>
+</ul>
+</nav>
+<section>
+<h2><code id="acf_ess">acf_ess()</code></h2>
+<p>Effective size from autocorrelations</p>
+<h3>Usage</h3>
+<pre><code>acf_ess(x, lag = floor(sqrt(length(x))), window = c("bartlett","flat"))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Scalar chain of length at least two.</p>
+</dd><dt><code>lag</code></dt><dd><p>Last positive lag to include, below length of x.</p>
+</dd><dt><code>window</code></dt><dd><p>Bartlett taper or unweighted truncation.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Estimate the zero-frequency variance using a finite lag sum.
+This is distinct from batch means and autoregressive spectrum fitting.
+Negative dependence can give effective sizes above the sample size.
+Work is proportional to length times lag.</p>
+<h3>Value</h3>
+<p>A b616_result with effective size, chain length, correlations,
+variance inflation and Monte Carlo standard error. Constant chains
+and nonpositive variance estimates have undefined status and NA size.</p>
+<h3>Examples</h3>
+<pre><code>acf_ess(c(2,1,0,3,4,2,3), lag=2)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="adaboost">adaboost()</code></h2>
+<p>Binary AdaBoost using weighted classification stumps</p>
+<h3>Usage</h3>
+<pre><code>adaboost(X, y, newdata = X, rounds = 50L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>X</code></dt><dd><p>Finite numeric predictors.</p>
+</dd><dt><code>y</code></dt><dd><p>Response labels -1 or 1.</p>
+</dd><dt><code>newdata</code></dt><dd><p>Evaluation matrix with the same feature order.</p>
+</dd><dt><code>rounds</code></dt><dd><p>Maximum number of stumps.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Each round searches all distinct cuts in both directions,
+including constant classifiers. A perfect split ends the search.
+</p>
+<h3>Value</h3>
+<p>A b616_result containing predicted labels, number of stumps,
+their errors and coefficients, and prediction margins. Positive ties
+are resolved as +1. Status is perfect, no_edge or budget_complete.
+</p>
+<h3>Examples</h3>
+<pre><code>adaboost(matrix(1:6), c(-1,-1,1,1,-1,-1))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="anneal">anneal()</code>, <code id="stochastic_approx">stochastic_approx()</code></h2>
+<p>Stochastic optimization with a fixed iteration budget</p>
+<h3>Usage</h3>
+<pre><code>anneal(fn, start, propose, temperature = 1, cooling = 0.995, steps = 1000L)
+
+stochastic_approx(gradient, start, gain = 1, power = 0.75, steps = 1000L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>fn</code></dt><dd><p>Finite scalar objective to minimize.</p>
+</dd><dt><code>start</code></dt><dd><p>Initial parameter vector.</p>
+</dd><dt><code>propose</code></dt><dd><p>Symmetric proposal generator given a parameter vector.</p>
+</dd><dt><code>temperature</code></dt><dd><p>Positive initial temperature.</p>
+</dd><dt><code>cooling</code></dt><dd><p>Geometric temperature multiplier in (0,1].</p>
+</dd><dt><code>steps</code></dt><dd><p>Number of proposals or noisy gradients.</p>
+</dd><dt><code>gradient</code></dt><dd><p>Noisy gradient function with mean equal to the gradient.</p>
+</dd><dt><code>gain</code></dt><dd><p>Positive initial learning rate.</p>
+</dd><dt><code>power</code></dt><dd><p>Learning rate decay exponent in (0.5,1].</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A b616_result with budget_complete status. Annealing returns the
+best visited point, objective call count, best value, acceptance and
+final point. Stochastic approximation returns the final point,
+gradient call count and second-half average.
+</p>
+<h3>Examples</h3>
+<pre><code>set.seed(616)
+anneal(function(x) sum(x^2), 2, function(x) x+stats::rnorm(1), steps=100)
+stochastic_approx(function(x) x-2+stats::rnorm(1), 1)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="anneal_unit">anneal_unit()</code></h2>
+<p>Logarithmic annealing for a bounded scalar maximum</p>
+<h3>Usage</h3>
+<pre><code>anneal_unit(h, start = stats::runif(1), k = 1, tol = 1e-4, max_iter = 10000L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>h</code></dt><dd><p>Scalar function to maximize on the unit interval.</p>
+</dd><dt><code>start</code></dt><dd><p>Starting value, by default one uniform draw.</p>
+</dd><dt><code>k</code></dt><dd><p>Positive multiplier of the proposal half width.</p>
+</dd><dt><code>tol</code></dt><dd><p>Absolute improvement tolerance.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum number of proposals.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>MC2 example 7 uses T=1/log(1+i), a uniform step of radius
+k times sqrt(T), and rejects proposals outside [0,1]. The first
+half and movement windows use the lecture R indexing including
+truncation of fractional indices. Cached extrema give linear work
+and storage. The stopping rule does not certify global optimality.</p>
+<h3>Value</h3>
+<p>A b616_result with best visited location, number of h evaluations,
+location and value paths, best value, proposal count and improvement.
+Status is converged on the example stopping rule or max_iter.</p>
+<h3>Examples</h3>
+<pre><code>set.seed(616)
+anneal_unit(function(x) (cos(50*x)+sin(20*x))^2)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="antithetic_mc">antithetic_mc()</code>, <code id="control_mc">control_mc()</code>, <code id="importance_resample">importance_resample()</code></h2>
+<p>Monte Carlo variance reduction and importance resampling</p>
+<h3>Usage</h3>
+<pre><code>antithetic_mc(f, pairs = 5000L)
+
+control_mc(values, control, expectation, coefficient = NULL)
+
+importance_resample(values, log_weights, n = length(values))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>f</code></dt><dd><p>Vectorized integrand on the unit interval.</p>
+</dd><dt><code>pairs</code></dt><dd><p>Independent uniform pairs (one uniform and its complement).</p>
+</dd><dt><code>values</code></dt><dd><p>Numeric contributions or particles.</p>
+</dd><dt><code>control</code></dt><dd><p>Observed control variate, paired with values.</p>
+</dd><dt><code>expectation</code></dt><dd><p>Known control mean.</p>
+</dd><dt><code>coefficient</code></dt><dd><p>Fixed coefficient or NULL to estimate by regression.</p>
+</dd><dt><code>log_weights</code></dt><dd><p>Log importance ratios, allowing negative infinity.</p>
+</dd><dt><code>n</code></dt><dd><p>Number of particles to resample with replacement.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A b616_result. Antithetic estimation reports the mean, point
+count and pair-based mc_se. Control adjustment reports the adjusted
+mean, sample size, coefficient and mc_se (asymptotic for a fitted
+coefficient). Resampling gives the resampled particles, input count,
+weight effective sample size, normalized weights and weighted mean.
+</p>
+<h3>Examples</h3>
+<pre><code>set.seed(616)
+antithetic_mc(identity, 100)
+control_mc(1:5, 1:5, 3)
+importance_resample(1:3, log(c(.2, .3, .5)))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="binomial_tail">binomial_tail()</code></h2>
+<p>Binomial tails by vectorized log-mass summation</p>
+<h3>Usage</h3>
+<pre><code>binomial_tail(q, size, prob, lower.tail = TRUE, log.p = FALSE)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>q</code></dt><dd><p>Numeric vector of cutoffs, rounded down. Infinite cutoffs allowed.</p>
+</dd><dt><code>size</code></dt><dd><p>Nonnegative integer number of trials, shared across cutoffs.</p>
+</dd><dt><code>prob</code></dt><dd><p>Scalar success probability in [0, 1].</p>
+</dd><dt><code>lower.tail</code></dt><dd><p>TRUE for P(X &lt;= q), FALSE for P(X &gt; q).</p>
+</dd><dt><code>log.p</code></dt><dd><p>Return log probabilities.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Uses vectorized log binomial coefficients within each tail.
+Work scales with the number of terms summed. Intended for moderate size.
+</p>
+<h3>Value</h3>
+<p>A numeric vector in cutoff order. The smaller tail is computed
+directly near either endpoint. Complementation uses expm1 and log1p.
+</p>
+<h3>Examples</h3>
+<pre><code>binomial_tail(c(5, 10), 20, .25)
+binomial_tail(74, 100, .25, lower.tail = FALSE)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="bisect_root">bisect_root()</code></h2>
+<p>Find a bracketed scalar root by bisection</p>
+<h3>Usage</h3>
+<pre><code>bisect_root(f, lower, upper, abs_tol = 1e-08, rel_tol = 1e-08, max_iter = 100L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>f</code></dt><dd><p>Continuous scalar function returning one finite numeric value.</p>
+</dd><dt><code>lower</code>, </dt><dd><p>Finite ordered endpoints. An endpoint root is accepted.</p>
+</dd><dt><code>abs_tol</code>, </dt><dd><p>Nonnegative location tolerances, at least one positive.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Positive integer maximum number of midpoint evaluations.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A <code>b616_result</code> with a root estimate, callback count, and
+diagnostics containing <code>bracket</code>, <code>radius</code>, <code>iterations</code>,
+and <code>f_value</code>. Status is <code>"converged"</code>, <code>"max_iter"</code>, or
+<code>"precision_limit"</code> when the bracket cannot be bisected further.
+The radius bounds location error when the function is continuous and the
+bracket contains a root.
+</p>
+<h3>Examples</h3>
+<pre><code>bisect_root(function(x) x^2 - 2, 1, 2)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="bootstrap">bootstrap()</code>, <code id="jackknife">jackknife()</code></h2>
+<p>Bootstrap and delete-one jackknife for a scalar statistic</p>
+<h3>Usage</h3>
+<pre><code>bootstrap(
+  x,
+  statistic = mean,
+  B = 1000L,
+  level = 0.95,
+  interval = c("percentile", "basic", "bca", "bc", "student"),
+  simulate = NULL,
+  sampling = c("ordinary", "balanced", "antithetic"),
+  se = NULL
+)
+
+jackknife(x, statistic = mean)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Numeric sample of length at least two.</p>
+</dd><dt><code>statistic</code></dt><dd><p>Function returning one finite number.</p>
+</dd><dt><code>B</code></dt><dd><p>Number of bootstrap replicates, at least two.</p>
+</dd><dt><code>level</code></dt><dd><p>Confidence level strictly between zero and one.</p>
+</dd><dt><code>interval</code></dt><dd><p>Percentile, basic, BCa, bias corrected (bc) or studentized interval.</p>
+</dd><dt><code>simulate</code></dt><dd><p>Optional parametric generator taking the original sample
+and returning a simulated vector of the same length.</p>
+</dd><dt><code>sampling</code></dt><dd><p>Ordinary, balanced permutation of B copies, or antithetic
+pairs using reflected ranks in the sorted sample (even B). Only ordinary
+sampling permits a custom simulator.</p>
+</dd><dt><code>se</code></dt><dd><p>For student intervals, function of a sample returning a positive
+standard error, evaluated on the original and on each replicate.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>BCa uses the delete-one acceleration and the fraction strictly
+below the estimate with half credit for ties. Quantiles use type 7.
+Set the seed before calling bootstrap.
+</p>
+<h3>Value</h3>
+<p>A b616_result with the original statistic, count of statistic
+calls and diagnostics containing replicates, bias and standard error
+(se). Bootstrap adds interval endpoints. Jackknife adds the corrected
+estimate. A degenerate BCa adjustment raises an error.
+</p>
+<h3>Examples</h3>
+<pre><code>set.seed(616)
+bootstrap(1:10, B = 500)
+jackknife(1:10)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="bracket_root">bracket_root()</code></h2>
+<p>Bracketed interpolation for scalar equations</p>
+<h3>Usage</h3>
+<pre><code>bracket_root(
+  f,
+  lower,
+  upper,
+  method = c("brent", "illinois", "false_position"),
+  tol = 1e-09,
+  max_iter = 100L
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>f</code></dt><dd><p>Continuous scalar function returning one finite numeric value.</p>
+</dd><dt><code>lower</code>, </dt><dd><p>Finite ordered endpoints. An endpoint root is accepted.</p>
+</dd><dt><code>method</code></dt><dd><p>Brent-style inverse quadratic interpolation, false position,
+or the Illinois modification of false position.</p>
+</dd><dt><code>tol</code></dt><dd><p>Positive absolute location tolerance.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Positive integer maximum number of midpoint evaluations.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Brent steps must be interior and improve on half the previous
+step length. Otherwise the algorithm bisects. Illinois halves the
+interpolation weight of the endpoint retained twice in succession.
+</p>
+<h3>Value</h3>
+<p>A b616_result with the endpoint of smaller absolute residual,
+function call count, bracket, residual and iteration count. Status is
+converged, precision_limit or max_iter.
+</p>
+<h3>Examples</h3>
+<pre><code>bracket_root(function(x) cos(x)-x, 0, 1)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="bspline_basis">bspline_basis()</code></h2>
+<p>Construct a clamped B-spline basis on a fixed interval</p>
+<h3>Usage</h3>
+<pre><code>bspline_basis(
+  x,
+  knots = numeric(),
+  boundary = range(x),
+  degree = 3L,
+  compact = FALSE
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Finite real evaluation points within the closed boundary interval.</p>
+</dd><dt><code>knots</code></dt><dd><p>Sorted interior knots. Multiplicity up to degree + 1 is allowed.</p>
+</dd><dt><code>boundary</code></dt><dd><p>Two increasing finite endpoints. Defaults to the range of x.</p>
+</dd><dt><code>degree</code></dt><dd><p>Nonnegative polynomial degree; cubic (3) by default.</p>
+</dd><dt><code>compact</code></dt><dd><p>Logical. Return only the active columns and their weights.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Cox-de Boor recursion is evaluated only on the knot span containing
+each point. Interior ties use the span on the right. The last boundary is
+included in the final span. Extrapolation is unsupported.
+</p>
+<h3>Value</h3>
+<p>By default, a matrix with length(x) rows and
+length(knots) + degree + 1 columns, including the full intercept space.
+With compact=TRUE, a list with <code>first</code> (first active column per row),
+<code>weights</code> (degree + 1 consecutive entries per row) and <code>n_basis</code>.
+</p>
+<h3>Examples</h3>
+<pre><code>x &lt;- seq(0, 1, length.out = 21)
+B &lt;- bspline_basis(x, knots = c(.25, .5, .75), boundary = c(0, 1))
+range(rowSums(B))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="chain_summary">chain_summary()</code>, <code id="mh_sample">mh_sample()</code>, <code id="gibbs_sample">gibbs_sample()</code>, <code id="slice_sample">slice_sample()</code></h2>
+<p>Markov chain sampling and batch means</p>
+<h3>Usage</h3>
+<pre><code>chain_summary(chain, batch_size = floor(sqrt(NROW(chain))))
+
+mh_sample(
+  log_target,
+  start,
+  propose = function(x) x + stats::rnorm(1),
+  log_q = NULL,
+  n = 5000L,
+  burn = 500L
+)
+
+gibbs_sample(conditionals, start, n = 5000L, burn = 500L,
+             scan = c("systematic", "random"))
+
+slice_sample(
+  log_target,
+  start,
+  width = 1,
+  n = 5000L,
+  burn = 500L,
+  limit = 1000L
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>chain</code></dt><dd><p>A numeric vector or a matrix with one state per row.</p>
+</dd><dt><code>batch_size</code></dt><dd><p>Length of each complete nonoverlapping batch.</p>
+</dd><dt><code>log_target</code></dt><dd><p>Scalar log density up to an additive constant. Use
+minus infinity off support. Initial log density must be finite.</p>
+</dd><dt><code>start</code></dt><dd><p>Initial state, scalar except for Gibbs.</p>
+</dd><dt><code>propose</code></dt><dd><p>A draw given current state, default normal random walk.</p>
+</dd><dt><code>log_q</code></dt><dd><p>Log proposal density function of (destination, origin).
+Omit only for symmetric proposals.</p>
+</dd><dt><code>n</code></dt><dd><p>Retained states, at least four.</p>
+</dd><dt><code>burn</code></dt><dd><p>Number of initial transitions discarded.</p>
+</dd><dt><code>conditionals</code></dt><dd><p>List of scalar full-conditional generators taking
+the entire current state.</p>
+</dd><dt><code>scan</code></dt><dd><p>Update all coordinates in order or one uniform random coordinate per transition.</p>
+</dd><dt><code>width</code></dt><dd><p>Positive initial slice bracket width.</p>
+</dd><dt><code>limit</code></dt><dd><p>Maximum expansions per side and shrinkage attempts per
+slice. Exhaustion raises an error.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Batch means use complete batches only. Means and marginal SDs
+include all draws. Reliable inference needs adequate mixing and many
+batches longer than the dependence scale. A fixed budget does not
+certify convergence. Set the seed before sampling.
+</p>
+<h3>Value</h3>
+<p>Samplers return a b616_result containing retained draws, count
+of transitions including burn-in, and a summary per coordinate. MH
+adds the fraction accepted over all transitions. Slice and MH report
+target evaluations. <code>chain_summary</code> returns a data frame of
+means, standard deviations, batch-means mc_se, approximate ess and
+batch counts. An unresolved or constant chain has undefined ess.
+</p>
+<h3>Examples</h3>
+<pre><code>set.seed(616)
+lp &lt;- function(x) -x^2/2
+mh_sample(lp, 0, n = 1000)$diagnostics$summary
+slice_sample(lp, 0, n = 100)$diagnostics$summary
+gibbs_sample(list(function(x) stats::rnorm(1)), 0, n = 100)
+chain_summary(stats::rnorm(100))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="curvature_factor">curvature_factor()</code></h2>
+<p>Integrated curvature factor for a cubic B-spline</p>
+<h3>Usage</h3>
+<pre><code>curvature_factor(knots = numeric(), boundary = c(0,1))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>knots</code></dt><dd><p>Strictly increasing interior knots, matching bspline_basis.</p>
+</dd><dt><code>boundary</code></dt><dd><p>Two increasing boundary knots.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Differentiate the clamped coefficients twice. Integrate each
+piecewise linear derivative product with two Gauss points per interval.
+Storage and work are quadratic in the number of knots.</p>
+<h3>Value</h3>
+<p>A contrast matrix D for qr_fit and tune_penalty. Its crossproduct
+is the exact integrated product of the basis second derivatives.</p>
+<h3>Examples</h3>
+<pre><code>x &lt;- 0:6
+B &lt;- bspline_basis(x, 1:5)
+D &lt;- curvature_factor(1:5, range(x))
+qr_fit(B, sin(x), D, lambda=.1)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="dogleg_step">dogleg_step()</code></h2>
+<p>Trust-region dogleg step for a positive definite quadratic</p>
+<h3>Usage</h3>
+<pre><code>dogleg_step(gradient, hessian, radius)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>gradient</code></dt><dd><p>Gradient at the current iterate.</p>
+</dd><dt><code>hessian</code></dt><dd><p>Symmetric positive definite Hessian.</p>
+</dd><dt><code>radius</code></dt><dd><p>Positive Euclidean radius.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Use the Newton step inside the ball. Otherwise follow the
+negative gradient to the Cauchy point and then toward the Newton
+solution until reaching the sphere.
+</p>
+<h3>Value</h3>
+<p>A b616_result with the proposed step, one model evaluation,
+predicted reduction and status newton, cauchy or dogleg.
+</p>
+<h3>Examples</h3>
+<pre><code>dogleg_step(c(10,10), diag(c(2,10)), 3)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="factor_lu">factor_lu()</code>, <code id="factor_cholesky">factor_cholesky()</code>, <code id="pseudo_inverse">pseudo_inverse()</code>, <code id="matrix_condition">matrix_condition()</code></h2>
+<p>Dense matrix decompositions and conditioning</p>
+<h3>Usage</h3>
+<pre><code>factor_lu(A)
+
+factor_cholesky(A)
+
+pseudo_inverse(A, tol = sqrt(.Machine$double.eps))
+
+matrix_condition(A, tol = sqrt(.Machine$double.eps))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>A</code></dt><dd><p>Finite numeric matrix. LU, Cholesky and the three condition
+numbers require a square matrix.</p>
+</dd><dt><code>tol</code></dt><dd><p>Relative singular-value threshold for numerical rank.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Partial row pivoting is used in LU. The spectral methods use
+the thin singular vectors from base R. Values at or below tol times
+the largest singular value are omitted from the inverse.
+</p>
+<h3>Value</h3>
+<p><code>factor_lu</code> gives L, U and row indices pivot such that
+<code>A[pivot, ] = L %*% U</code>. <code>factor_cholesky</code> gives a lower
+triangular factor for a symmetric positive definite input.
+<code>pseudo_inverse</code> gives the truncated Moore-Penrose inverse.
+<code>matrix_condition</code> gives 1, 2 and infinity norm condition numbers
+(infinite for numerical rank deficiency), rank and singular values.
+</p>
+<h3>Examples</h3>
+<pre><code>A &lt;- rbind(c(1, .5), c(.667, .333))
+matrix_condition(A)
+factor_lu(A)
+factor_cholesky(crossprod(A))
+pseudo_inverse(cbind(A, A))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="factor_qr">factor_qr()</code></h2>
+<p>Factor a dense full-column-rank design once</p>
+<h3>Description</h3>
+<p>Construct a column-pivoted Householder QR of a column-scaled matrix.
+</p>
+<h3>Usage</h3>
+<pre><code>factor_qr(X, tol = 1e-07)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>X</code></dt><dd><p>Finite real matrix with at least as many rows as columns.</p>
+</dd><dt><code>tol</code></dt><dd><p>Positive relative rank tolerance below one. Columns are first
+normalized to unit Euclidean norm. A trailing column of norm at most
+<code>tol</code> after pivot selection indicates numerical rank deficiency.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A <code>b616_qr</code> factor for <code>solve_qr()</code>. Reflectors and the
+triangular factor share one matrix. Reuse the object for new responses.
+</p>
+<h3>Examples</h3>
+<pre><code>X &lt;- cbind(intercept = 1, x = 1:6)
+factor &lt;- factor_qr(X)
+solve_qr(factor, cbind(a = 2 + 1:6, b = 3 - 1:6))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="fixed_point">fixed_point()</code></h2>
+<p>Scalar fixed point iteration with optional Aitken acceleration</p>
+<h3>Usage</h3>
+<pre><code>fixed_point(g, start, accelerate = FALSE, tol = 1e-08, max_iter = 100L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>g</code></dt><dd><p>A finite scalar mapping.</p>
+</dd><dt><code>start</code></dt><dd><p>Initial scalar.</p>
+</dd><dt><code>accelerate</code></dt><dd><p>Apply a delta-squared step when the denominator is usable.</p>
+</dd><dt><code>tol</code></dt><dd><p>Positive absolute tolerance on the fixed point residual.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum number of residual checks.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A b616_result with the last checked point, mapping calls, residual
+and iteration count. Status is converged or max_iter.
+</p>
+<h3>Examples</h3>
+<pre><code>fixed_point(cos, 1, TRUE)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="gauss_rule">gauss_rule()</code>, <code id="gauss_integrate">gauss_integrate()</code></h2>
+<p>Gaussian quadrature for a finite integral or a standard normal mean</p>
+<h3>Usage</h3>
+<pre><code>gauss_rule(n = 8L, rule = c("legendre", "normal"))
+
+gauss_integrate(f, lower, upper, n = 8L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>n</code></dt><dd><p>Order from 1 through 128.</p>
+</dd><dt><code>rule</code></dt><dd><p>Legendre on [-1,1] or Hermite scaled for standard normal expectation.</p>
+</dd><dt><code>f</code></dt><dd><p>Vectorized integrand.</p>
+</dd><dt><code>lower</code>, </dt><dd><p>Finite integration limits for the Legendre rule.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Golub-Welsch construction via a symmetric Jacobi matrix. Exact
+for polynomials through degree 2n-1 in exact arithmetic. No error test.
+</p>
+<h3>Value</h3>
+<p><code>gauss_rule</code> gives nodes and weights. <code>gauss_integrate</code>
+gives a b616_result with a fixed-order estimate, point count and
+transformed nodes and weights. Equal bounds cost zero evaluations.
+</p>
+<h3>Examples</h3>
+<pre><code>gauss_integrate(function(x) x*sin(x), 0, pi)
+g &lt;- gauss_rule(8, "normal")
+sum(g$weights*g$nodes^4)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="gaussian_em">gaussian_em()</code>, <code id="censored_em">censored_em()</code></h2>
+<p>EM for a univariate Gaussian mixture or censored exponential times</p>
+<h3>Usage</h3>
+<pre><code>gaussian_em(x, means, sd_floor = 1e-06, tol = 1e-08, max_iter = 200L)
+
+censored_em(time, event, start = mean(time), tol = 1e-09, max_iter = 500L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Numeric observations.</p>
+</dd><dt><code>means</code></dt><dd><p>Distinct initial component locations.</p>
+</dd><dt><code>sd_floor</code></dt><dd><p>Positive standard deviation floor to prevent collapse.</p>
+</dd><dt><code>tol</code></dt><dd><p>Relative tolerance on parameters with a unit absolute scale.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Update budget.</p>
+</dd><dt><code>time</code></dt><dd><p>Positive observed times.</p>
+</dd><dt><code>event</code></dt><dd><p>One for an observed event, zero for right censoring.</p>
+</dd><dt><code>start</code></dt><dd><p>Positive initial exponential mean.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>The mixture starts with equal proportions and common empirical
+standard deviation. Compare multiple starts for local maxima. The
+censored model assumes independent noninformative censoring.
+</p>
+<h3>Value</h3>
+<p>A b616_result with component means or exponential mean, count of
+updates and observed log likelihood history. Gaussian diagnostics include
+mixing weights, component SDs and posterior probabilities. Status is
+converged or max_iter. A component with zero posterior mass raises an error.
+</p>
+<h3>Examples</h3>
+<pre><code>gaussian_em(c(-3,-2,-1,1,2,3), c(-2,2))
+censored_em(1:4, c(0,1,0,1))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="golden_min">golden_min()</code>, <code id="simplex_min">simplex_min()</code>, <code id="laplace_integral">laplace_integral()</code></h2>
+<p>Derivative-free minimization and a scalar Laplace approximation</p>
+<h3>Usage</h3>
+<pre><code>golden_min(fn, lower, upper, tol = 1e-08, max_iter = 100L)
+
+simplex_min(fn, start, step = 0.1, tol = 1e-07, max_iter = 500L)
+
+laplace_integral(log_f, mode, curvature)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>fn</code></dt><dd><p>Scalar objective for minimization.</p>
+</dd><dt><code>lower</code>, </dt><dd><p>Finite bounds for unimodal minimization.</p>
+</dd><dt><code>tol</code></dt><dd><p>Positive absolute tolerance on interval width or simplex
+diameter and objective spread.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum updates.</p>
+</dd><dt><code>start</code></dt><dd><p>Initial parameter vector for Nelder-Mead.</p>
+</dd><dt><code>step</code></dt><dd><p>Initial coordinate perturbation.</p>
+</dd><dt><code>log_f</code></dt><dd><p>Log integrand on the real line.</p>
+</dd><dt><code>mode</code></dt><dd><p>User-supplied interior maximizer of log_f.</p>
+</dd><dt><code>curvature</code></dt><dd><p>Positive negative second derivative of log_f at the mode.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A b616_result with minimizing point, value and objective calls,
+or a Laplace integral estimate, log estimate and one integrand call.
+Minimization status is converged or max_iter. Laplace is a local
+quadratic approximation with no error bound.
+</p>
+<h3>Examples</h3>
+<pre><code>golden_min(function(x) (x-2)^2, 0, 4)
+simplex_min(function(x) sum(x^2), c(2,3))
+laplace_integral(function(x) -x^2/2, 0, 1)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="importance_integral">importance_integral()</code></h2>
+<p>Importance sampling for an ordinary integral</p>
+<h3>Description</h3>
+<p>Estimate the integral of <code>f</code> with the sample mean of <code>f(X)/q(X)</code>
+for independent draws <code>X</code> from the normalized proposal density <code>q</code>.
+</p>
+<h3>Usage</h3>
+<pre><code>importance_integral(f, draw, density, n = 10000L, batch_size = 1024L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>f</code></dt><dd><p>Vectorized integrand, including any support restriction.</p>
+</dd><dt><code>draw</code></dt><dd><p>Function returning IID scalar draws from the proposal.</p>
+</dd><dt><code>density</code></dt><dd><p>Vectorized normalized proposal density matching <code>draw</code>.
+It must be positive wherever the integrand is nonzero. Values at sampled
+points must be finite and strictly positive.</p>
+</dd><dt><code>n</code></dt><dd><p>Total independent observations. At least two are needed for an SE.</p>
+</dd><dt><code>batch_size</code></dt><dd><p>Maximum observations per callback; at least one.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A <code>b616_result</code> with the integral estimate and the same
+diagnostics as <code>mc_expect</code>, calculated on the weighted contributions.
+A finite second moment of these contributions is needed for the MC SE.
+</p>
+<h3>Examples</h3>
+<pre><code>set.seed(616)
+importance_integral(function(x) x * sin(x),
+  draw = function(n) stats::runif(n, 0, pi),
+  density = function(x) rep(1 / pi, length(x)), n = 5000)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="lcg_uniform">lcg_uniform()</code>, <code id="inverse_sample">inverse_sample()</code>, <code id="rejection_sample">rejection_sample()</code></h2>
+<p>Scalar simulation from uniforms and rejection sampling</p>
+<h3>Usage</h3>
+<pre><code>lcg_uniform(n, seed = 1L)
+
+inverse_sample(n, quantile, uniform = stats::runif)
+
+rejection_sample(n, draw, log_accept, max_draws = 1000000L, batch_size = 1024L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>n</code></dt><dd><p>Requested number of observations.</p>
+</dd><dt><code>seed</code></dt><dd><p>Integer Park-Miller state in 1 through 2147483646.</p>
+</dd><dt><code>quantile</code></dt><dd><p>Vectorized inverse distribution function.</p>
+</dd><dt><code>uniform</code></dt><dd><p>Uniform generator taking a sample size.</p>
+</dd><dt><code>draw</code></dt><dd><p>Proposal generator taking a sample size.</p>
+</dd><dt><code>log_accept</code></dt><dd><p>Vectorized log acceptance ratio, log target minus log
+proposal minus log envelope constant. May be minus infinity.</p>
+</dd><dt><code>max_draws</code></dt><dd><p>Proposal budget.</p>
+</dd><dt><code>batch_size</code></dt><dd><p>Proposal batch limit.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>The teaching LCG is deterministic and independent of R's seed.
+All other methods use the caller's stream. The envelope must hold over
+the whole target support. Only sampled violations can be detected.
+</p>
+<h3>Value</h3>
+<p><code>lcg_uniform</code> gives uniforms and the last state for
+continuation. <code>inverse_sample</code> gives a numeric vector.
+<code>rejection_sample</code> gives a b616_result with accepted draws, proposal
+count and rate. Status max_draws flags a partial sample.
+</p>
+<h3>Examples</h3>
+<pre><code>lcg_uniform(3, 1)
+set.seed(616)
+inverse_sample(5, function(u) -log1p(-u))
+rejection_sample(20, stats::runif, log)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="linear_system">linear_system()</code></h2>
+<p>Solve a dense system by substitution or successive corrections</p>
+<h3>Usage</h3>
+<pre><code>linear_system(A, rhs, method = c("lu","cholesky","refine","gauss_seidel","sor"),
+                          start = NULL, omega = 1, tol = 1e-9, max_iter = 500L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>A</code></dt><dd><p>Finite square coefficient matrix.</p>
+</dd><dt><code>rhs</code></dt><dd><p>Right hand side vector or matrix with one column per system.</p>
+</dd><dt><code>method</code></dt><dd><p>Pivoted LU, Cholesky, LU refinement, Gauss-Seidel or SOR.</p>
+</dd><dt><code>start</code></dt><dd><p>Optional starting values for stationary iteration, default zero.</p>
+</dd><dt><code>omega</code></dt><dd><p>Relaxation for SOR strictly between zero and two.</p>
+</dd><dt><code>tol</code></dt><dd><p>Relative residual tolerance with a unit absolute scale.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum refinement steps or stationary sweeps.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Direct methods use O(n cubed) factorization and O(n squared)
+per right hand side. Refinement reuses LU and uses double precision.
+Stationary sweeps require nonzero diagonal and need not converge.</p>
+<h3>Value</h3>
+<p>A b616_result with solution, update count and maximum residual.
+Direct methods report complete. Iterations report converged or max_iter.</p>
+<h3>Examples</h3>
+<pre><code>linear_system(rbind(c(4,1),c(1,3)), c(1,2), method="sor", omega=1.1)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="local_fit">local_fit()</code>, <code id="kernel_density">kernel_density()</code></h2>
+<p>Local regression and kernel density estimation</p>
+<h3>Usage</h3>
+<pre><code>local_fit(
+  x,
+  y,
+  bandwidth,
+  at = x,
+  degree = 1L,
+  kernel = c("gaussian", "epanechnikov", "uniform", "biweight", "triangular")
+)
+
+kernel_density(x, bandwidth, at = x, kernel = c("gaussian", "epanechnikov", "uniform", "biweight", "triangular"))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Finite observed predictor values.</p>
+</dd><dt><code>y</code></dt><dd><p>One response per observation.</p>
+</dd><dt><code>bandwidth</code></dt><dd><p>Positive bandwidth in the units of x.</p>
+</dd><dt><code>at</code></dt><dd><p>Evaluation points. At training points in original order
+local regression also computes leverage and LOOCV.</p>
+</dd><dt><code>degree</code></dt><dd><p>Zero for Nadaraya-Watson, one for local linear regression.</p>
+</dd><dt><code>kernel</code></dt><dd><p>Gaussian, Epanechnikov, uniform, biweight or triangular. Uniform uses strict interior support.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A b616_result containing values at the requested points and
+number of evaluation points. Local fits with no usable neighborhood
+are NA and produce partial status. LOOCV is NA for unit leverage.
+The density integrates to one over the real line with no boundary correction.
+</p>
+<h3>Examples</h3>
+<pre><code>x &lt;- seq(-1, 1, length.out = 20)
+local_fit(x, x^2, .3)
+kernel_density(x, .3, at = c(-1, 0, 1))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="log_sum_exp">log_sum_exp()</code>, <code id="normalize_log_weights">normalize_log_weights()</code></h2>
+<p>Stable log totals and normalized weights</p>
+<h3>Usage</h3>
+<pre><code>log_sum_exp(x)
+
+normalize_log_weights(x)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Numeric log contributions. Negative infinity represents zero.
+NA, NaN and positive infinity are rejected.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Subtract the largest log weight before exponentiation. Normalize
+directly on the shifted scale, preserving equal probabilities even when
+the absolute log total is too large to retain its low digits.
+</p>
+<h3>Value</h3>
+<p><code>log_sum_exp</code> returns the log of the sum of exponentials;
+an empty vector or all zero mass returns negative infinity.
+<code>normalize_log_weights</code> returns probabilities summing to one and
+requires at least one finite contribution.
+</p>
+<h3>Examples</h3>
+<pre><code>log_sum_exp(c(-1200, -1201))
+normalize_log_weights(c(-1200, -1201, -Inf))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="logit_em">logit_em()</code></h2>
+<p>EM for grouped logistic responses with a shared normal intercept</p>
+<h3>Usage</h3>
+<pre><code>logit_em(
+  x,
+  successes,
+  trials,
+  start = 0,
+  bounds = c(-8, 8),
+  order = 40L,
+  tol = 1e-09,
+  max_iter = 100L
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Finite predictor, one value per independent subject.</p>
+</dd><dt><code>successes</code>, </dt><dd><p>Number of successes and positive number of trials per subject.</p>
+</dd><dt><code>start</code></dt><dd><p>Initial common slope.</p>
+</dd><dt><code>bounds</code></dt><dd><p>Ordered pair bracketing the M-step roots and initial slope.</p>
+</dd><dt><code>order</code></dt><dd><p>Standard normal quadrature order.</p>
+</dd><dt><code>tol</code></dt><dd><p>Positive absolute tolerance on the change in slope.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum number of M-steps.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>The logit equals x times the slope plus a standard normal random
+intercept. The E-step uses normalized log weights. Each M-step solves a
+bracketed score equation. An unbracketed or unresolved M-step raises an error.
+</p>
+<h3>Value</h3>
+<p>A b616_result with slope, number of M-steps, parameter path,
+approximate log likelihood (without binomial constants), and final
+conditional node probabilities by subject. Status is converged or max_iter.
+</p>
+<h3>Examples</h3>
+<pre><code>logit_em(c(-1, 1, 2), c(1, 2, 3), rep(4, 3))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="mc_expect">mc_expect()</code></h2>
+<p>Estimate an expectation from independent scalar draws</p>
+<h3>Description</h3>
+<p>Process draws in bounded batches and merge centered first and second moments.
+</p>
+<h3>Usage</h3>
+<pre><code>mc_expect(draw, f = identity, n = 10000L, batch_size = 1024L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>draw</code></dt><dd><p>Function of a positive integer returning that many independent
+real draws from the target distribution.</p>
+</dd><dt><code>f</code></dt><dd><p>Vectorized transform. The default estimates the mean of the draws.</p>
+</dd><dt><code>n</code></dt><dd><p>Total independent observations. At least two are needed for an SE.</p>
+</dd><dt><code>batch_size</code></dt><dd><p>Maximum observations per callback; at least one.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Draws must be IID with finite second moment for the reported
+Monte Carlo standard error. Control randomness with <code>set.seed()</code>
+before the call. Batches consume the current R random stream in order.
+Custom draw functions can depend on the requested batch size.
+</p>
+<h3>Value</h3>
+<p>A <code>b616_result</code> with the sample mean, <code>n_eval = n</code>,
+and <code>status = "budget_complete"</code>. Diagnostics contain
+<code>sample_variance</code> (denominator <code>n - 1</code>), <code>mc_se</code>
+(sample SD divided by the square root of <code>n</code>), <code>batches</code>,
+and the requested <code>batch_size</code>.
+</p>
+<h3>Examples</h3>
+<pre><code>set.seed(616)
+mc_expect(stats::runif, function(x) x^2, n = 5000)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="minimize_fn">minimize_fn()</code></h2>
+<p>Unconstrained minimization with backtracking</p>
+<h3>Usage</h3>
+<pre><code>minimize_fn(
+  fn,
+  gradient,
+  start,
+  method = c("bfgs", "gradient", "newton", "sr1", "shifted"),
+  hessian = NULL,
+  tol = 1e-07,
+  max_iter = 200L
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>fn</code></dt><dd><p>Scalar objective. Nonfinite trial values cause step halving.</p>
+</dd><dt><code>gradient</code></dt><dd><p>Function returning a gradient vector.</p>
+</dd><dt><code>start</code></dt><dd><p>Initial finite parameter vector.</p>
+</dd><dt><code>method</code></dt><dd><p>Inverse BFGS, steepest descent, Newton, inverse SR1 or shifted Newton.</p>
+</dd><dt><code>hessian</code></dt><dd><p>Hessian function for Newton or shifted Newton.</p>
+</dd><dt><code>tol</code></dt><dd><p>Absolute infinity norm threshold for the gradient.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum accepted steps.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Armijo backtracking halves the step up to 40 times. A singular
+or non-descent Newton direction falls back to the negative gradient.
+</p>
+<h3>Value</h3>
+<p>A b616_result with parameters, objective evaluation count,
+objective trace, gradient, gradient_calls and iterations. Status is
+converged, max_iter or line_search_failed.
+</p>
+<h3>Examples</h3>
+<pre><code>minimize_fn(function(x) sum(x^2), function(x) 2*x, c(1, 2))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="mixture_weights">mixture_weights()</code></h2>
+<p>EM for known mixture components</p>
+<h3>Usage</h3>
+<pre><code>mixture_weights(density, start = rep(1/ncol(density),ncol(density)),
+                            tol = 1e-6, max_iter = 40L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>density</code></dt><dd><p>Nonnegative matrix of known component densities by observation.</p>
+</dd><dt><code>start</code></dt><dd><p>Positive initial mixing fractions summing to one.</p>
+</dd><dt><code>tol</code></dt><dd><p>Absolute observed log likelihood increment tolerance.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum number of EM updates.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Only proportions change. Scale each row before normalization.
+Work per update is linear in the number of matrix entries.</p>
+<h3>Value</h3>
+<p>A b616_result with weights, updates, log likelihood history and
+posterior probabilities. Interior two-component fits also report complete,
+missing and observed information and the standard error for weight one.
+Status is converged or max_iter.</p>
+<h3>Examples</h3>
+<pre><code>mixture_weights(rbind(c(.8,.2),c(.2,.8)))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="pca_fit">pca_fit()</code>, <code id="classical_mds">classical_mds()</code>, <code id="kmeans_fit">kmeans_fit()</code>, <code id="agglomerate">agglomerate()</code></h2>
+<p>Low-dimensional coordinates and clustering</p>
+<h3>Usage</h3>
+<pre><code>pca_fit(X, components = min(nrow(X) - 1L, ncol(X)))
+
+classical_mds(distances, components = 2L)
+
+kmeans_fit(X, centers, max_iter = 100L)
+
+agglomerate(distances, linkage = c("average", "single", "complete"))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>X</code></dt><dd><p>Numeric matrix with observations in rows.</p>
+</dd><dt><code>components</code></dt><dd><p>Number of coordinates to retain.</p>
+</dd><dt><code>distances</code></dt><dd><p>Symmetric nonnegative dissimilarity matrix with zero diagonal.</p>
+</dd><dt><code>centers</code></dt><dd><p>Explicit initial center matrix, or a positive number of
+distinct observed rows to sample as initial centers.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum complete assignment and mean updates.</p>
+</dd><dt><code>linkage</code></dt><dd><p>Single, complete or average distance between clusters.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>PCA centers columns. MDS retains positive eigenvalues. Lloyd updates
+use first-minimum ties and repair empty groups with the worst represented
+observation from a nonsingleton group. Check status before interpreting labels.
+</p>
+<p>For <code>kmeans_fit</code>, a matrix product scores the centers relative to
+the first observation. Direct squared distances handle close scores,
+empty groups, extreme scales and score tables over four million entries.
+Each iteration costs <code>O(nkp)</code> for n points, k centers and p features.
+</p>
+<p>For <code>agglomerate</code>, average linkage weights each cluster by its
+observation count. Exactly symmetric inputs use cached minima below
+the diagonal. Ties use the first minimum in column order. Nearly
+symmetric inputs accepted by <code>isSymmetric</code> use a full scan.
+Worst-case time is <code>O(n^3)</code> with <code>O(n^2)</code> storage.
+</p>
+<h3>Value</h3>
+<p>PCA and classical MDS give b616_result objects with coordinates,
+observation counts and spectral diagnostics. PCA returns center, loadings
+and explained fractions. MDS returns all eigenvalues. K-means gives labels,
+iteration count, centers and within-cluster sum of squares. Agglomeration
+returns a list with merge indices (negative for leaves), heights and linkage.
+</p>
+<h3>Examples</h3>
+<pre><code>X &lt;- rbind(c(0, 1), c(1, 0), c(4, 5), c(5, 4))
+D &lt;- as.matrix(stats::dist(X))
+pca_fit(X)
+classical_mds(D)
+kmeans_fit(X, X[c(1,3), ])
+agglomerate(D)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="poisson_em">poisson_em()</code></h2>
+<p>Exact EM and Monte Carlo EM for a Poisson-exponential mixture</p>
+<h3>Usage</h3>
+<pre><code>poisson_em(y, start = 1, draws = 0L, tol = 1e-09, max_iter = 200L)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>y</code></dt><dd><p>Nonnegative integer counts from conditionally Poisson observations
+whose individual rates are independent exponential variables of mean theta.</p>
+</dd><dt><code>start</code></dt><dd><p>Positive initial theta.</p>
+</dd><dt><code>draws</code></dt><dd><p>Zero for exact EM. A positive integer requests that many
+independent replicates per E-step using the conditional gamma sum.</p>
+</dd><dt><code>tol</code></dt><dd><p>Relative stopping tolerance for exact EM.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Update budget. MCEM always uses the full budget.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A b616_result with fitted theta, number of updates, path and
+marginal log likelihood including the initial point, simulated replicate
+count and analytic MLE. At an interior MLE diagnostics also give
+the observed information (complete minus missing information)
+and the associated standard error. All-zero counts give the boundary MLE zero.
+</p>
+<h3>Examples</h3>
+<pre><code>poisson_em(c(0, 1, 2, 5))
+set.seed(616)
+poisson_em(c(0, 1, 2, 5), draws = 2000)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="print.b616_result">print.b616_result()</code></h2>
+<p>Statistical computation result</p>
+<h3>Description</h3>
+<p>Each method returns a list of class <code>b616_result</code>. Inspect named
+fields directly to compare estimates or extract method-specific diagnostics.
+</p>
+<h3>Usage</h3>
+<pre><code>## S3 method for class 'b616_result'
+print(x, ...)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>A result from a b616 method.</p>
+</dd><dt><code>...</code></dt><dd><p>Additional arguments accepted by the print generic.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Every result has <code>method</code>, <code>estimate</code>, <code>status</code>,
+<code>n_eval</code>, and <code>diagnostics</code>. Work is measured in integrand
+points, sampled observations, or input data rows. Deterministic stopping and stochastic
+precision have separate diagnostics documented by their methods.
+</p>
+<h3>Value</h3>
+<p>The print method returns <code>x</code> invisibly.
+</p>
+<h3>Examples</h3>
+<pre><code>ans &lt;- quad_integrate(sin, 0, pi)
+print(ans)
+ans$diagnostics
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="qr_fit">qr_fit()</code></h2>
+<p>Fit ordinary or quadratically penalized least squares by QR</p>
+<h3>Description</h3>
+<p>Solve sum((y - X b)^2) + lambda * sum((D b)^2). A fixed regression
+spline basis may be supplied as the design matrix.
+</p>
+<h3>Usage</h3>
+<pre><code>qr_fit(X, y, D = NULL, lambda = 0, tol = 1e-07)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>X</code></dt><dd><p>Finite numeric design matrix, observations in rows. Include the
+intercept column explicitly when wanted.</p>
+</dd><dt><code>y</code></dt><dd><p>Finite real response vector with one value per row of <code>X</code>.</p>
+</dd><dt><code>D</code></dt><dd><p>Optional finite penalty matrix with one column per coefficient.
+Its rows define linear contrasts to shrink. Required for positive lambda.</p>
+</dd><dt><code>lambda</code></dt><dd><p>Nonnegative penalty multiplier; zero gives ordinary least
+squares. The residual sum of squares is unscaled by sample size.</p>
+</dd><dt><code>tol</code></dt><dd><p>Relative rank tolerance on the column-normalized augmented
+design, as in <code>factor_qr()</code>. The design must have full column rank.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>For a positive penalty the QR is computed on X stacked over
+sqrt(lambda) times D. Row sums of squares of the data rows of the thin Q
+give the diagonal of the smoother matrix. LOOCV holds X's basis, D and
+lambda fixed across deletions. Complexity for m augmented rows and p
+columns is O(m p^2) time and O(m p) storage.
+</p>
+<h3>Value</h3>
+<p>A <code>b616_result</code> with coefficient vector <code>estimate</code> in
+design-column order and observation count <code>n_eval</code>. Diagnostics give
+<code>fitted</code>, <code>residuals</code>, <code>leverage</code>, <code>edf</code> (sum of
+leverages), <code>loocv</code> and <code>gcv</code> (mean squared error units).
+Scores with a denominator at most sqrt(machine epsilon) are NA.
+A squared score outside the double range is infinite. Extreme responses
+are scaled before the orthogonal transform and restored independently.
+</p>
+<h3>Examples</h3>
+<pre><code>x &lt;- 1:8
+fit &lt;- qr_fit(cbind(1, x), c(2, 4, 4, 7, 8, 9, 10, 12))
+fit$estimate
+fit$diagnostics$loocv
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="quad_integrate">quad_integrate()</code></h2>
+<p>Integrate a smooth function on a finite interval</p>
+<h3>Description</h3>
+<p>Composite trapezoidal, Simpson, and Romberg rules share a nested grid.
+Each refinement calls the integrand on the newly introduced midpoints.
+</p>
+<h3>Usage</h3>
+<pre><code>quad_integrate(
+  f,
+  lower,
+  upper,
+  method = c("simpson", "trapezoid", "romberg"),
+  abs_tol = 1e-08,
+  rel_tol = 1e-06,
+  max_levels = 16L,
+  min_levels = 4L
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>f</code></dt><dd><p>Vectorized real integrand returning one finite value for each point.</p>
+</dd><dt><code>lower</code>, </dt><dd><p>Finite bounds. Reversing them reverses the integral's sign.</p>
+</dd><dt><code>method</code></dt><dd><p>One of <code>"simpson"</code> (default), <code>"trapezoid"</code>, or
+<code>"romberg"</code>.</p>
+</dd><dt><code>abs_tol</code>, </dt><dd><p>Nonnegative absolute and relative tolerances.
+At least one must be positive. Stop when the error indicator is at most
+<code>max(abs_tol, rel_tol * abs(estimate))</code>.</p>
+</dd><dt><code>max_levels</code></dt><dd><p>Maximum number of grid doublings, from 2 to 20. Level
+<code>k</code> has <code>2^k</code> panels. Default 16 permits 65,537 evaluations.</p>
+</dd><dt><code>min_levels</code></dt><dd><p>Require this many grid doublings before accepting a
+small indicator. Default four resolves the HW stress case with four
+full periods. A smaller budget returns <code>"max_levels"</code>.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>For trapezoidal and Simpson rules the indicator divides successive
+differences by 3 and 15, respectively. Romberg uses the absolute change
+between consecutive diagonal extrapolants. These indicators assume a
+sufficiently resolved smooth integrand and do not bound true error.
+Split the interval at known discontinuities or localized features. Extreme
+scales that overflow arithmetic or collapse grid points raise an error.
+</p>
+<h3>Value</h3>
+<p>A <code>b616_result</code> with signed <code>estimate</code>, distinct-point
+count <code>n_eval</code>, and <code>status</code> equal to <code>"converged"</code> or
+<code>"max_levels"</code>. Diagnostics contain <code>levels</code>, <code>panels</code>,
+<code>error_indicator</code>, and the final <code>threshold</code>. Equal bounds
+give zero with no evaluations.
+</p>
+<h3>Examples</h3>
+<pre><code>quad_integrate(function(x) x * sin(x), 0, pi)
+quad_integrate(exp, 0, 1, method = "romberg")
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="regression_tree">regression_tree()</code>, <code id="tree_ensemble">tree_ensemble()</code></h2>
+<p>Regression trees, out-of-bag ensembles and gradient boosting</p>
+<h3>Usage</h3>
+<pre><code>regression_tree(
+  X,
+  y,
+  newdata = X,
+  depth = 1L,
+  min_leaf = 1L,
+  mtry = ncol(X),
+  penalty = 0,
+  criterion = c("sse", "deviance")
+)
+
+tree_ensemble(
+  X,
+  y,
+  newdata = X,
+  trees = 100L,
+  depth = 3L,
+  min_leaf = 1L,
+  mtry = ncol(X),
+  penalty = 0,
+  method = c("bagging", "boosting"),
+  rate = 0.1,
+  criterion = c("sse", "deviance"),
+  importance = FALSE,
+  proximity = FALSE
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>X</code></dt><dd><p>Finite numeric predictor matrix.</p>
+</dd><dt><code>y</code></dt><dd><p>One finite response per row.</p>
+</dd><dt><code>newdata</code></dt><dd><p>Numeric matrix with the same feature order.</p>
+</dd><dt><code>depth</code></dt><dd><p>Maximum split depth. One gives a stump.</p>
+</dd><dt><code>min_leaf</code></dt><dd><p>Minimum observations per child.</p>
+</dd><dt><code>mtry</code></dt><dd><p>Number of features sampled per node. Use all features for bagging.</p>
+</dd><dt><code>penalty</code></dt><dd><p>Nonnegative cost per leaf for bottom-up pruning in loss units.</p>
+</dd><dt><code>criterion</code></dt><dd><p>Squared error or binomial deviance for zero-one responses.
+Boosting uses squared error only.</p>
+</dd><dt><code>importance</code></dt><dd><p>For bagging, report the increase in OOB MSE after permuting
+each feature within each tree's OOB set. Retains trees until the calculation
+ends and draws permutations after fitting.</p>
+</dd><dt><code>proximity</code></dt><dd><p>For bagging, report the fraction of trees sharing a terminal
+node for each pair of training rows. Uses quadratic storage.</p>
+</dd><dt><code>trees</code></dt><dd><p>Positive number of trees.</p>
+</dd><dt><code>method</code></dt><dd><p>Bootstrap averaging or squared-loss gradient boosting.</p>
+</dd><dt><code>rate</code></dt><dd><p>Boosting learning rate in (0,1].</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Split scores use cumulative sums on centered responses. Tied
+values stay together. For zero-one labels the SSE split minimizes weighted
+Gini impurity and the leaf means estimate class probabilities.
+An internal node stores its feature and threshold.
+Left branches use &lt;=. Set a seed for feature sampling or bagging.
+</p>
+<h3>Value</h3>
+<p>A b616_result of predictions. A single fit reports training rows
+and the fitted tree. An ensemble reports tree count, training predictions,
+and, for bagging, out-of-bag counts, predictions and MSE on covered rows.
+</p>
+<h3>Examples</h3>
+<pre><code>X &lt;- cbind(x = 1:10)
+y &lt;- rep(c(0,3), each = 5)
+regression_tree(X, y)
+set.seed(616)
+tree_ensemble(X, y, trees = 10)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="reml_grid">reml_grid()</code></h2>
+<p>Restricted likelihood selection for a random-coefficient smoother</p>
+<h3>Usage</h3>
+<pre><code>reml_grid(X, Z, y, grid)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>X</code></dt><dd><p>Full-rank fixed-effect design including any intercept.</p>
+</dd><dt><code>Z</code></dt><dd><p>Random-effect design with common coefficient variance.</p>
+</dd><dt><code>y</code></dt><dd><p>Response vector.</p>
+</dd><dt><code>grid</code></dt><dd><p>Positive ratios of residual variance to coefficient variance.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Orthogonal contrasts remove the fixed effects. A thin SVD of
+the transformed random design diagonalizes the covariance of the
+contrasts. The residual variance is profiled out for each ratio.
+</p>
+<h3>Value</h3>
+<p>A b616_result with the selected ratio, grid size, profile negative
+twice restricted log likelihood up to a constant, residual variance
+estimates for each ratio and the full winning penalized fit.
+</p>
+<h3>Examples</h3>
+<pre><code>x &lt;- seq(0, 1, length.out = 30)
+reml_grid(cbind(1,x), cbind(x^2,x^3), sin(5*x), 10^(-4:2))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="sample_variance">sample_variance()</code></h2>
+<p>Compare sample variance algorithms</p>
+<h3>Usage</h3>
+<pre><code>sample_variance(x, method = c("two_pass", "raw_moment"))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Finite real observations, length at least two.</p>
+</dd><dt><code>method</code></dt><dd><p>Use <code>"two_pass"</code> for a centered computation or
+<code>"raw_moment"</code> for the HW1 cancellation experiment.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>The centered method scales deviations before squaring. The
+raw-moment formula subtracts two terms that may be nearly equal on
+data with a large offset and a small spread.
+</p>
+<h3>Value</h3>
+<p>A <code>b616_result</code> with the sample variance (denominator n - 1),
+the observation count, and the sample mean in <code>diagnostics$center</code>.
+Raw-moment cancellation can yield zero or a negative estimate. Numerical
+overflow raises an error.
+</p>
+<h3>Examples</h3>
+<pre><code>x &lt;- 1e9 + c(-2, -1, 0, 1, 2)
+sample_variance(x)
+sample_variance(x, "raw_moment")
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="shuffle_uniform">shuffle_uniform()</code></h2>
+<p>Table shuffling of a uniform stream</p>
+<h3>Usage</h3>
+<pre><code>shuffle_uniform(u, size)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>u</code></dt><dd><p>Initial table followed by fresh values, all in [0,1).</p>
+</dd><dt><code>size</code></dt><dd><p>Positive number of table entries smaller than length of u.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>MC1 slide 9 starts with the last table entry. Return the
+selected old entry before replacing it. Work is linear in stream length.</p>
+<h3>Value</h3>
+<p>Vector of shuffled uniforms, one per fresh input.</p>
+<h3>Examples</h3>
+<pre><code>shuffle_uniform(c(.1,.6,.3,.2), 2)
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="solve_qr">solve_qr()</code></h2>
+<p>Solve least squares for one or many responses</p>
+<h3>Usage</h3>
+<pre><code>solve_qr(factor, y)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>factor</code></dt><dd><p>A reusable object returned by <code>factor_qr()</code>.</p>
+</dd><dt><code>y</code></dt><dd><p>A finite response vector or matrix with one row per design row.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A coefficient vector for vector input, or a coefficient matrix
+for matrix input. Rows follow the original design columns.
+</p>
+<h3>Examples</h3>
+<pre><code>X &lt;- cbind(1, 1:4)
+solve_qr(factor_qr(X), 3 + 2 * (1:4))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="solve_root">solve_root()</code></h2>
+<p>Bracketed Newton, Fisher scoring or secant iteration</p>
+<h3>Usage</h3>
+<pre><code>solve_root(
+  f,
+  lower,
+  upper,
+  derivative = NULL,
+  method = c("newton", "fisher", "secant"),
+  start = NULL,
+  tol = 1e-10,
+  max_iter = 100L
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>f</code></dt><dd><p>Continuous scalar function returning one finite numeric value.</p>
+</dd><dt><code>lower</code>, </dt><dd><p>Finite ordered endpoints. An endpoint root is accepted.</p>
+</dd><dt><code>derivative</code></dt><dd><p>For Newton, the derivative of f. For Fisher, the
+positive expected information when f is the log likelihood score.</p>
+</dd><dt><code>method</code></dt><dd><p>Select Newton, Fisher scoring, or a secant update.</p>
+</dd><dt><code>start</code></dt><dd><p>Optional interior point. The default is the midpoint.</p>
+</dd><dt><code>tol</code></dt><dd><p>Positive tolerance on the absolute residual and relative
+correction. An exact zero terminates immediately.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Positive integer maximum number of midpoint evaluations.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A b616_result with root estimate, count of f evaluations,
+final bracket, f_value, derivative_calls, fallbacks and iterations.
+Status is converged, precision_limit or max_iter. The budget counts
+interior evaluations. A nonfinite slope or inadmissible step triggers
+bisection. Nonfinite function values raise an error.
+</p>
+<h3>Examples</h3>
+<pre><code>solve_root(function(x) x^2-2, 0, 2, function(x) 2*x)
+solve_root(function(x) 2-x, 0, 3, function(x) 1, "fisher")
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="solve_system">solve_system()</code>, <code id="gee_logit">gee_logit()</code></h2>
+<p>Damped Newton systems and marginal logistic regression</p>
+<h3>Usage</h3>
+<pre><code>solve_system(f, jacobian, start, tol = 1e-08, max_iter = 100L)
+
+gee_logit(
+  X,
+  y,
+  cluster,
+  start = numeric(ncol(X)),
+  tol = 1e-08,
+  max_iter = 100L
+)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>f</code></dt><dd><p>Function returning the vector of estimating equations.</p>
+</dd><dt><code>jacobian</code></dt><dd><p>Function returning its square derivative matrix, or NULL for forward differences.</p>
+</dd><dt><code>start</code></dt><dd><p>Finite starting parameters.</p>
+</dd><dt><code>tol</code></dt><dd><p>Positive absolute tolerance on the largest equation residual.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum Newton updates.</p>
+</dd><dt><code>X</code></dt><dd><p>Full-column-rank numeric design with explicit intercept if needed.</p>
+</dd><dt><code>y</code></dt><dd><p>Binary responses.</p>
+</dd><dt><code>cluster</code></dt><dd><p>Group identifier for each observation.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>Newton uses pivoted QR and backtracking on the squared residual.
+Logistic GEE uses working independence. Independent clusters and a
+correctly specified marginal mean are assumed.
+</p>
+<h3>Value</h3>
+<p>A b616_result with parameters, equation evaluations, residuals
+and iteration count. Status is converged, singular, line_search_failed
+or max_iter. On convergence GEE adds fitted probabilities and a
+cluster-robust sandwich covariance without small-sample corrections.
+</p>
+<h3>Examples</h3>
+<pre><code>solve_system(function(x) x^2-c(2,3), function(x) diag(2*x), c(1,1))
+gee_logit(cbind(1,1:8), c(0,0,1,0,1,1,0,1), rep(1:4,each=2))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="svm_linear">svm_linear()</code></h2>
+<p>Linear support vector classification with optional free threshold</p>
+<h3>Usage</h3>
+<pre><code>svm_linear(X, y, cost = 1, tol = 1e-06, max_iter = 1000L,
+            margin = c("origin", "soft", "hard"))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>X</code></dt><dd><p>Numeric design. For soft or hard margins omit the constant column.</p>
+</dd><dt><code>y</code></dt><dd><p>Labels coded -1 and 1.</p>
+</dd><dt><code>cost</code></dt><dd><p>Positive multiplier of summed hinge losses (lecture lambda). Ignored for hard margins.</p>
+</dd><dt><code>tol</code></dt><dd><p>Relative primal-dual gap tolerance.</p>
+</dd><dt><code>max_iter</code></dt><dd><p>Maximum sweeps of at most n coordinate or pair updates.</p>
+</dd><dt><code>margin</code></dt><dd><p>Default origin preserves the original through-zero model.
+Soft and hard fit an unpenalized threshold b.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>A b616_result with coefficient vector, sweep count, dual weights,
+training scores, objective and gap. Status is converged or max_iter.
+Soft and hard fits also return b, slack, dual, updates and margin in diagnostics.
+Score new rows with X times estimate minus b. Hard fits minimize half
+the squared norm subject to unit signed margins. An infinite objective
+indicates no feasible separator found. Budget exhaustion alone cannot
+prove infeasibility. Origin penalizes every supplied column.
+Free thresholds use paired dual updates preserving sum(alpha*y)=0.
+Each pair costs O(n p) without storing a Gram matrix.
+</p>
+<h3>Examples</h3>
+<pre><code>svm_linear(matrix(c(-2,-1,1,2)), c(-1,-1,1,1))
+svm_linear(matrix(1:4), c(-1,-1,1,1), margin = "hard")
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="truncated_basis">truncated_basis()</code>, <code id="natural_basis">natural_basis()</code></h2>
+<p>Truncated power and natural cubic spline designs</p>
+<h3>Usage</h3>
+<pre><code>truncated_basis(x, knots = numeric(), degree = 3L)
+
+natural_basis(x, knots = numeric(), boundary = range(x))
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>x</code></dt><dd><p>Finite evaluation points.</p>
+</dd><dt><code>knots</code></dt><dd><p>Strictly increasing interior knots.</p>
+</dd><dt><code>degree</code></dt><dd><p>Positive polynomial degree through ten.</p>
+</dd><dt><code>boundary</code></dt><dd><p>Ordered boundary knots for the natural spline.</p>
+</dd></dl>
+<h3>Value</h3>
+<p>Design matrix with intercept. Natural cubic splines have linear
+tails. The basis spans the same space as other natural spline bases
+but column parameterizations can differ.
+</p>
+<h3>Examples</h3>
+<pre><code>truncated_basis(0:6, c(2,4))
+natural_basis(0:6, c(2,4), c(0,6))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+<section>
+<h2><code id="tune_penalty">tune_penalty()</code></h2>
+<p>Choose a quadratic penalty on a fixed grid</p>
+<h3>Usage</h3>
+<pre><code>tune_penalty(X, y, D, grid, criterion = c("gcv", "loocv"), tol = 1e-07)
+</code></pre>
+<h3>Arguments</h3>
+<dl>
+<dt><code>X</code></dt><dd><p>Finite numeric design matrix, observations in rows. Include the
+intercept column explicitly when wanted.</p>
+</dd><dt><code>y</code></dt><dd><p>Finite real response vector with one value per row of <code>X</code>.</p>
+</dd><dt><code>D</code></dt><dd><p>Optional finite penalty matrix with one column per coefficient.
+Its rows define linear contrasts to shrink. Required for positive lambda.</p>
+</dd><dt><code>grid</code></dt><dd><p>Nonempty vector of nonnegative penalty multipliers.</p>
+</dd><dt><code>criterion</code></dt><dd><p>Generalized or leave-one-out cross-validation.</p>
+</dd><dt><code>tol</code></dt><dd><p>Relative rank tolerance on the column-normalized augmented
+design, as in <code>factor_qr()</code>. The design must have full column rank.</p>
+</dd></dl>
+<h3>Details</h3>
+<p>GCV reuses one scaled, pivoted factorization of X. LOOCV and
+rank-deficient X use the full augmented estimator for each candidate.
+</p>
+<h3>Value</h3>
+<p>A b616_result with selected multiplier, number of candidates,
+and diagnostics containing the scores table, selected row, computation
+path and full winning fit. Ties select the first minimum. Rank failures
+and undefined scores are skipped. If none remain an error is raised.
+</p>
+<h3>Examples</h3>
+<pre><code>x &lt;- seq(0, 1, length.out = 25)
+X &lt;- cbind(1, x, x^2)
+tune_penalty(X, sin(x), diag(3), c(0, .1, 1))
+</code></pre>
+<nav><a href="#index">Back to index</a></nav>
+</section>
+</main>
+</body>
+</html>
